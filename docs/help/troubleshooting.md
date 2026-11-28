@@ -181,9 +181,10 @@ Check that the first line of the file holds the column names, separated by one o
 
 ### `The data has missing values in N variable(s)`
 
-The network is learned from complete data. Impute the values before the analysis, or set
-`data: missing: drop_rows` to analyse the participants with complete data. The second option
-can bias the results. The report states how many participants were removed.
+Choose what to do with them, for all variables in `settings.yml` (`data: missing:`) or per
+variable in the `missing` column of `variables.xlsx`: `category` keeps them as a state
+`Missing`, `drop_rows` leaves those participants out (which can bias the results), or impute
+them beforehand. See [Missing values](../guide/missing.md).
 
 ### `These variables have only one value in the data`
 

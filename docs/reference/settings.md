@@ -15,7 +15,7 @@ output_dir: results             # relative to this file, or a full path
 data:
   file: data/cohort.csv         # relative to this file, or a full path
   variables_file: variables.xlsx   # default: variables.xlsx or variables.csv beside this file
-  missing: error                # error | drop_rows
+  missing: error                # error | category | drop_rows
   column_pattern: "{variable}_{time}"
 
 discretisation:
@@ -68,7 +68,7 @@ analyses:
 | Setting | Meaning |
 | --- | --- |
 | `file` | The data file. Can instead be given with `--data` on the command line. |
-| `missing` | `error`: stop and list variables with missing values. `drop_rows`: analyse participants with complete data and report how many were removed. |
+| `missing` | `error`: stop and list variables with missing values. `category`: keep missing values as a state `Missing`, modelled like any other. `drop_rows`: analyse participants with a value and report how many were removed. A variable's own `missing` column in the variables table takes precedence. See [Missing values](../guide/missing.md). |
 | `column_pattern` | Only for repeated layers: how the data columns of a variable at each time point are named. May use `{variable}` and `{time}`. Default `{variable}_{time}`. |
 
 ## discretisation

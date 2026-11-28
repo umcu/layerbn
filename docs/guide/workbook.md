@@ -56,6 +56,7 @@ is the order in the figures.
 | `bins` | Optional. The number of groups for this continuous variable, if not the default 4. |
 | `cutpoints` | Optional. Your own thresholds, separated by semicolons. `120; 140` gives three groups: below 120, 120 to below 140, and 140 or higher. Use it for established cut-offs in your field. |
 | `target` | `yes` for the variables you are mainly interested in, usually the outcome. They get a solid title in the figures and are the default for the analyses. |
+| `missing` | Optional. What to do with empty cells in this variable: `category` keeps them as a state `Missing`, `drop_rows` leaves those participants out, `error` stops. Empty uses the setting in `settings.yml`. See [Missing values](missing.md). |
 
 !!! tip "Use the dropdowns"
 

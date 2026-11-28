@@ -25,8 +25,9 @@ message later.
 - [x] **Only the participants you want to analyse.** Apply your inclusion and exclusion
       criteria first.
 - [x] **Missing values are empty cells.** Codes such as `-99`, `999`, `.` or `NA` written as
-      text are read as real values. Make them empty. Then either impute them, or let layerbn
-      use only complete rows (`missing: drop_rows` in [step 4](settings.md)).
+      text are read as real values. Make them empty. Then choose, per variable, to keep them
+      as a state of their own (`Missing`), to leave those participants out, or to impute them
+      beforehand: see [Missing values](missing.md).
 - [x] **Categories as words where you can**: `Female`/`Male`, `No`/`Yes`, `Never`/`Former`/`Current`.
       These words appear in the figures. Numeric codes (`0`/`1`) also work: a number column
       with at most 10 different values is treated as categories.
@@ -42,9 +43,10 @@ message later.
 
 !!! warning "Loss to follow-up"
 
-    Participants without an outcome are either missing (and dropped with `drop_rows`), or you
-    code the reason as a category of its own, for example `No` / `Yes` / `Lost to follow-up`.
-    The second keeps everyone and lets the network show what is related to dropping out.
+    Participants without an outcome can be left out (`drop_rows`), or kept with the outcome
+    `Missing` ([`category`](missing.md)), or you code the reason yourself as a category, for
+    example `No` / `Yes` / `Lost to follow-up`. The last two keep everyone and let the network
+    show what is related to dropping out.
 
 ## How many participants and variables?
 

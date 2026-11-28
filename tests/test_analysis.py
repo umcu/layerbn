@@ -286,3 +286,64 @@ def test_summary_describes_data_and_project(study):
 def test_the_columns_are_the_ones_declared(study):
     assert isinstance(study.df, pd.DataFrame)
     assert list(study.df.columns) == study.design.columns
+
+
+# -- missing values as a state of their own -------------------------------------------------
+
+def _states_in_order(study, column, network="main"):
+    """The readable states of a variable, in the order the network uses."""
+    template = study.template(network)
+    raw = list(template.variable(template.idFromName(column)).labels())
+    pretty = study._states(network, column)
+    return [pretty[s] for s in raw]
+
+
+def _with_holes(demo_df):
+    holes = demo_df.copy()
+    holes.loc[:39, "MEASURE_3"] = np.nan          # continuous: 40 missing
+    holes.loc[100:119, "EXPOSURE_B"] = np.nan     # categorical: 20 missing
+    return holes
+
+
+def test_missing_values_can_be_a_state_for_every_variable(make_project, demo_df):
+    p = make_project("data: {missing: category}\nbootstrap: {resamples: 2}")
+    study = Analysis(p, _with_holes(demo_df), verbose=False)
+    assert study.n == len(demo_df)                      # nobody is dropped
+    for column in ("MEASURE_3", "EXPOSURE_B"):
+        assert _states_in_order(study, column)[-1] == "Missing", column
+    assert "Missing" not in _states_in_order(study, "AGE")
+    # The continuous variable keeps its bins for the values that are there.
+    assert len(_states_in_order(study, "MEASURE_3")) == 4 + 1
+    bins = study.bins().set_index("Variable")
+    assert bins.loc["Measure 3", "Bins or categories"].endswith("| Missing")
+    assert study.arcs()                                  # the network is learned
+
+
+def test_missing_can_be_chosen_per_variable(make_project, write_tables, demo_df):
+    write_tables(
+        "variable,layer,missing,target\n"
+        "AGE,A,,\nEXPOSURE_B,A,drop_rows,\nMEASURE_3,B,category,\nOUTCOME,C,,yes")
+    p = make_project("data: {variables_file: variables.csv}")     # default: error
+    study = Analysis(p, _with_holes(demo_df), verbose=False)
+    assert study.n == len(demo_df) - 20                  # only EXPOSURE_B rows are dropped
+    assert "Missing" in study._states("main", "MEASURE_3").values()
+    assert "Missing" not in study._states("main", "EXPOSURE_B").values()
+    assert any("drop_rows" in n for n in study.notes)
+    assert any("category" in n for n in study.notes)
+
+
+def test_the_error_names_only_the_variables_left_at_error(make_project, write_tables, demo_df):
+    write_tables("variable,layer,missing\nAGE,A,\nEXPOSURE_B,A,\nMEASURE_3,B,category")
+    p = make_project("data: {variables_file: variables.csv}")
+    with pytest.raises(DataError) as error:
+        Analysis(p, _with_holes(demo_df), verbose=False)
+    message = str(error.value)
+    assert "EXPOSURE_B" in message and "MEASURE_3" not in message
+    assert "category" in message and "'missing'" in message
+
+
+def test_a_profile_can_condition_on_missing(make_project, demo_df):
+    p = make_project("data: {missing: category}\nbootstrap: {resamples: 2}")
+    study = Analysis(p, _with_holes(demo_df), verbose=False)
+    applied = study.resolve_profile("main", {"MEASURE_3": "Missing"})
+    assert _states_in_order(study, "MEASURE_3")[applied["MEASURE_3"]] == "Missing"

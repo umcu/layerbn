@@ -28,7 +28,8 @@ output_dir: results
 
 data:
   file: data/my_data.csv        # relative to this file, or a full path
-  missing: error                # error, or drop_rows to use complete cases only
+  missing: error                # error, category (a 'Missing' state) or drop_rows;
+                                # per variable: the 'missing' column of variables.xlsx
   column_pattern: "{variable}_{time}"   # only used for repeated measures
 
 discretisation:

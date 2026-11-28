@@ -162,6 +162,15 @@ def methods_text(study: Analysis, run: RunResult) -> str:
     overrides = [v for v in d.variables if v.bins or v.cutpoints or v.kind]
     parts[0] += (f", except {len(overrides)} variable(s) with their own setting in the "
                  "design table." if overrides else ".")
+    kept = [d.label(c) for c in getattr(study, "_missing_as_state", [])]
+    if kept:
+        parts[0] += (f" Missing values of {len(kept)} variable(s) ({', '.join(kept[:6])}"
+                     f"{', ...' if len(kept) > 6 else ''}) were modelled as a separate state, "
+                     "so that the network could represent whether being missing was "
+                     "informative.")
+    if study.n < study.n_input:
+        parts[0] += (f" {study.n_input - study.n} of {study.n_input} participants with "
+                     "missing values were excluded.")
 
     within_off = [layer.name for layer in d.layers if not p.arcs_within(layer.name)]
     structure = (
@@ -366,7 +375,10 @@ def render_report(study: Analysis, run: RunResult) -> str:
         ("Binning", f"{s.discretisation.bins} {s.discretisation.method} bins; "
                     f"categories up to {s.discretisation.categorical_max_levels} levels"),
         ("Bootstrap resamples", ", ".join(f"{n.name}: {n.resamples}" for n in p.networks)),
-        ("Missing data", s.data.missing),
+        ("Missing data", s.data.missing + (
+            " (own choice: " + ", ".join(f"{v.label}: {v.missing}" for v in d.variables
+                                         if v.missing) + ")"
+            if any(v.missing for v in d.variables) else "")),
         ("Forbidden arcs", len(p.forbidden_pairs)),
         ("Required arcs", len(p.mandatory_pairs)),
     ], columns=["Setting", "Value"])

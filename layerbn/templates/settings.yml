@@ -39,11 +39,16 @@ data:
   # when you run:  layerbn run settings.yml --data /path/to/file.csv
   file: data/demo_cohort.csv
 
-  # What to do with participants who have a missing value in any variable of
-  # the design table.
+  # What to do with missing values (empty cells). This applies to every
+  # variable; a single variable can differ through its 'missing' column in
+  # variables.xlsx.
   #   error      stop and list the variables with missing values (default).
-  #   drop_rows  analyse only participants with complete data. This can bias
-  #              the results if values are not missing at random.
+  #   category   keep them as a state of their own, 'Missing', which the
+  #              network models like any other value. Use this when being
+  #              missing can itself mean something, for example a test that
+  #              was not done because the person was too ill.
+  #   drop_rows  analyse only participants with a value. This can bias the
+  #              results if values are not missing at random.
   missing: error
 
   # Only for variables measured more than once (a layer marked as repeated;

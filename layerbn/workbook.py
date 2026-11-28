@@ -10,21 +10,21 @@ from __future__ import annotations
 from pathlib import Path
 
 VARIABLE_HEADERS = ["variable", "label", "layer", "type", "bins", "cutpoints",
-                    "times", "target", "note"]
+                    "times", "target", "missing", "note"]
 LAYER_HEADERS = ["layer", "label", "repeated", "arcs_within", "colour", "note"]
 TIME_HEADERS = ["time", "label"]
 
-# variable, label, layer, type, bins, cutpoints, times, target, note
+# variable, label, layer, type, bins, cutpoints, times, target, missing, note
 DEMO_VARIABLES = [
-    ["AGE", "Age (years)", "Background", "", "", "", "", "", ""],
-    ["SEX", "Sex", "Background", "categorical", "", "", "", "", ""],
-    ["EXPOSURE_A", "Exposure A (score)", "Exposures", "", "", "", "", "", ""],
-    ["EXPOSURE_B", "Exposure B", "Exposures", "categorical", "", "", "", "", ""],
-    ["MEASURE_1", "Measure 1", "Baseline measures", "", "", "", "", "", ""],
-    ["MEASURE_2", "Measure 2", "Baseline measures", "", "", "", "", "", ""],
-    ["MEASURE_3", "Measure 3", "Baseline measures", "", "", "", "", "", ""],
+    ["AGE", "Age (years)", "Background", "", "", "", "", "", "", ""],
+    ["SEX", "Sex", "Background", "categorical", "", "", "", "", "", ""],
+    ["EXPOSURE_A", "Exposure A (score)", "Exposures", "", "", "", "", "", "", ""],
+    ["EXPOSURE_B", "Exposure B", "Exposures", "categorical", "", "", "", "", "", ""],
+    ["MEASURE_1", "Measure 1", "Baseline measures", "", "", "", "", "", "", ""],
+    ["MEASURE_2", "Measure 2", "Baseline measures", "", "", "", "", "", "", ""],
+    ["MEASURE_3", "Measure 3", "Baseline measures", "", "", "", "", "", "", ""],
     ["OUTCOME", "Outcome at follow-up", "Outcome", "categorical", "", "", "",
-     "yes", "The variable of main interest: marked as target."],
+     "yes", "", "The variable of main interest: marked as target."],
 ]
 DEMO_LAYERS = [
     ["Background", "", "no", "", "", "First layer: nothing in the study causes these."],
@@ -75,6 +75,13 @@ INSTRUCTIONS = [
      "decimal mark.", None),
     ("times: for a repeated layer, the time points at which the variable is "
      "measured, separated by semicolons. Empty means all time points.", None),
+    ("missing: what to do with empty cells in this variable. 'category' keeps "
+     "them as a state of their own, called 'Missing', which the network models "
+     "like any other value: use it when being missing can itself mean "
+     "something, for example a test that was not done because the person was "
+     "too ill. 'drop_rows' leaves out the participants without a value. "
+     "'error' stops and lists the missing values. Empty uses the setting "
+     "`data: missing:` in settings.yml.", None),
     ("target: yes for the variables you are mainly interested in, for "
      "example the outcomes. They are the default choice in the analyses that "
      "ask for a target. If none is marked, the last layer is used.", None),
@@ -133,7 +140,7 @@ def write_design_workbook(path: str | Path, *, demo: bool = True) -> Path:
 
     variables = sheet("variables", VARIABLE_HEADERS,
                       DEMO_VARIABLES if demo else [],
-                      [22, 28, 20, 14, 8, 16, 14, 8, 50])
+                      [22, 28, 20, 14, 8, 16, 14, 8, 12, 50])
     layers = sheet("layers", LAYER_HEADERS, DEMO_LAYERS if demo else [],
                    [22, 24, 10, 12, 12, 50])
     sheet("timepoints", TIME_HEADERS, DEMO_TIMEPOINTS if demo else [], [12, 20])
@@ -150,6 +157,7 @@ def write_design_workbook(path: str | Path, *, demo: bool = True) -> Path:
     dropdown(variables, "C", f"=layers!$A$2:$A${last}")
     dropdown(variables, "D", '"categorical,continuous"')
     dropdown(variables, "H", '"yes,no"')
+    dropdown(variables, "I", '"category,drop_rows,error"')
     dropdown(layers, "C", '"yes,no"')
     dropdown(layers, "D", '"yes,no"')
 
