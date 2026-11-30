@@ -1,14 +1,14 @@
 # Comparing networks
 
-When you fit [several networks](../guide/networks.md), for example with and without a layer,
-the report puts the stability of every arc side by side.
+If you fit [several networks](../guide/networks.md), for example with and without a layer,
+the report shows the stability of each arc in each network.
 
-| You see | It may mean |
+| Observation | Possible interpretation |
 | --- | --- |
-| An arc stable in both networks | It does not depend on the layer you left out. |
-| An arc only without the layer, or a variable with new parents | The layer explains it, for example as a mediator or a common cause. |
-| A dash | The arc never appeared, or it is impossible because a variable is left out. |
+| An arc is stable in both networks | The arc does not depend on the layer that was left out. |
+| An arc is only present without the layer, or a variable has new parents | The layer explains the association, for example as a mediator or a common cause. |
+| A dash | The arc was not learned in any resample, or it is not possible because a variable was left out. |
 
-!!! note "Descriptive only"
+!!! note "Descriptive comparison"
 
-    There is no test for a difference in stability between networks.
+    layerbn does not test differences in stability between networks.

@@ -4,17 +4,17 @@
 
 -   :material-alert-circle-outline:{ .lg } [**Error messages**](troubleshooting.md)
 
-    Every message layerbn gives, what it means and what to change. Also: an arc you expected
-    is missing, the network is almost empty, the sweep is flat.
+    The messages layerbn reports, their cause and how to resolve them. Also covers unexpected
+    results, such as a missing arc, an almost empty network or a flat sweep.
 
 -   :material-github:{ .lg } [**Report a problem**](https://github.com/umcu/layerbn/issues)
 
     Open an issue on GitHub. Include the output of `layerbn --traceback check my-study` and
-    your `settings.yml`, never your data.
+    your `settings.yml`. Do not include your data.
 
 </div>
 
-!!! tip "Most problems are found by a check"
+!!! tip "Run a check first"
 
-    `layerbn check my-study` reads everything without fitting a model and says in plain
-    language what is wrong and where.
+    `layerbn check my-study` reads all files without fitting a model and reports what is
+    wrong and where.

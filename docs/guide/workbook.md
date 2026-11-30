@@ -1,22 +1,23 @@
 # 3 · Fill in variables.xlsx
 
-`variables.xlsx` tells layerbn **which columns of your data to use** and **in which layer**
-each one goes. Open it from your project folder in Excel (or LibreOffice). It has four sheets:
+`variables.xlsx` specifies **which columns of the data are used** and **to which layer each
+column belongs**. Open the file from the project folder in Excel or LibreOffice. It contains
+four sheets:
 
-| Sheet | You |
+| Sheet | Use |
 | --- | --- |
-| `instructions` | read it once; it repeats this page |
-| `layers` | fill in: one row per layer |
-| `variables` | fill in: one row per variable |
-| `timepoints` | leave empty, unless a variable was measured at several visits |
+| `instructions` | A summary of this page |
+| `layers` | One row per layer |
+| `variables` | One row per variable |
+| `timepoints` | Only for variables measured at several visits; otherwise leave empty |
 
-Fill in **`layers` first**, because the `layer` column on the `variables` sheet is a dropdown
-list made from it.
+Fill in the **`layers` sheet first**. The `layer` column on the `variables` sheet is a
+dropdown list based on it.
 
-## Step A · The `layers` sheet
+## Step A: the `layers` sheet
 
-One row per layer, **in causal order: the top row is the first layer**. Only the first column
-is required.
+Add one row per layer, **in the assumed order, with the first layer in the top row**. Only
+the first column is required.
 
 | layer | label | repeated | arcs_within | colour |
 | --- | --- | --- | --- | --- |
@@ -25,18 +26,18 @@ is required.
 | Clinical | | no | | |
 | Outcome | | no | no | |
 
-| Column | Fill in |
+| Column | Description |
 | --- | --- |
-| `layer` | **Required.** A short name. It appears in the figures. |
-| `label` | Optional. A longer name for the figures, if the short one is not clear enough. |
-| `repeated` | `no`, unless the same variables were measured at several time points ([how that works](repeated.md)). |
-| `arcs_within` | Empty: arcs between variables of this layer are allowed. `no`: they are not. Use `no` for the outcome layer if you have several outcomes that should not be shown as causing each other. |
-| `colour` | Optional. Empty uses blue for the first layer to red for the last. |
+| `layer` | **Required.** A short name, used in the figures. |
+| `label` | Optional. A longer name for the figures. |
+| `repeated` | `no`, unless the same variables were measured at several time points. See [Measurements over time](repeated.md). |
+| `arcs_within` | Empty: arcs between variables in this layer are allowed. `no`: these arcs are not allowed. Use `no` for an outcome layer with several outcomes. |
+| `colour` | Optional. If empty, the layers are coloured from blue (first layer) to red (last layer). |
 
-## Step B · The `variables` sheet
+## Step B: the `variables` sheet
 
-One row for each data column you want in the network. The order of the rows within a layer
-is the order in the figures.
+Add one row for each data column to include in the network. Within a layer, the order of
+the rows determines the order in the figures.
 
 | variable | label | layer | type | bins | cutpoints | target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,40 +48,40 @@ is the order in the figures.
 | SCORE_A | Score A | Clinical | | 3 | | |
 | EVENT | Event during follow-up | Outcome | | | | yes |
 
-| Column | Fill in |
+| Column | Description |
 | --- | --- |
-| `variable` | **Required.** The column name in your data, **exactly**, including capitals. Copy it from the header of your data rather than retyping. |
-| `label` | Recommended. The name readers see in figures and tables: `Systolic blood pressure`, not `SBP`. |
-| `layer` | **Required.** Choose from the dropdown list. |
-| `type` | Usually empty: layerbn decides from the data. Write `categorical` to keep a number column as categories (a group coded 1 to 12), or `continuous` to cut a number column with few values into groups. |
-| `bins` | Optional. The number of groups for this continuous variable, if not the default 4. |
-| `cutpoints` | Optional. Your own thresholds, separated by semicolons. `120; 140` gives three groups: below 120, 120 to below 140, and 140 or higher. Use it for established cut-offs in your field. |
-| `target` | `yes` for the variables you are mainly interested in, usually the outcome. They get a solid title in the figures and are the default for the analyses. |
-| `missing` | Optional. What to do with empty cells in this variable: `category` keeps them as a state `Missing`, `drop_rows` leaves those participants out, `error` stops. Empty uses the setting in `settings.yml`. See [Missing values](missing.md). |
+| `variable` | **Required.** The column name in the data, spelled **exactly** the same, including upper and lower case. Copy the name from the data file to avoid typing errors. |
+| `label` | Recommended. The name shown in figures and tables, for example `Systolic blood pressure` instead of `SBP`. |
+| `layer` | **Required.** Select the layer from the dropdown list. |
+| `type` | Usually empty; layerbn determines the type from the data. Enter `categorical` to treat a numeric column as categories (for example, a group coded 1 to 12), or `continuous` to divide a numeric column with few distinct values into groups. |
+| `bins` | Optional. The number of groups for a continuous variable. The default is 4. |
+| `cutpoints` | Optional. Cut-off values, separated by semicolons. `120; 140` creates three groups: below 120, 120 to below 140, and 140 or higher. Use this for established clinical cut-offs. |
+| `target` | `yes` for the variables of main interest, usually the outcome. Targets have a solid title strip in the figures and are used by default in the analyses. |
+| `missing` | Optional. How to handle empty cells in this variable: `category` models them as a state `Missing`, `drop_rows` excludes the participants concerned, and `error` stops the run. If empty, the setting in `settings.yml` is used. See [Missing values](missing.md). |
 
-!!! tip "Use the dropdowns"
+!!! tip "Dropdown lists"
 
-    The `layer`, `type` and `target` columns are dropdown lists. Choosing from them prevents the
-    most common mistake: a layer name typed slightly differently in two places.
+    The `layer`, `type`, `target` and `missing` columns are dropdown lists. Selecting values
+    from the lists prevents a layer name from being spelled differently in two places.
 
-!!! note "Notes for yourself"
+!!! note "Notes"
 
-    Columns named `note` or `comment` are ignored. Use them to record why a variable is in its
-    layer: you will want that when you write the methods.
+    Columns named `note` or `comment` are ignored. You can use them to record why a variable
+    is in a particular layer, for use in the methods section.
 
-## Step C · Save and close
+## Step C: save and close the file
 
-Save the workbook as `.xlsx` with the same name, and **close it in Excel** before you run
+Save the workbook as `.xlsx` under the same name, and **close it in Excel** before you run
 layerbn. On Windows, a file that is open in Excel cannot always be read.
 
-??? question "I prefer plain text files"
+??? question "Using CSV files instead of a workbook"
 
-    The same tables can be CSV files in the project folder, `variables.csv` and `layers.csv`,
-    with the same column names. See the [reference](../reference/variables.md).
+    The same tables can be stored as CSV files in the project folder, `variables.csv` and
+    `layers.csv`, with the same column names. See the [reference](../reference/variables.md).
 
-??? question "Can I see a filled-in example?"
+??? question "Example of a completed workbook"
 
-    Yes: open `variables.xlsx` in the example project from [your first run](../start/first-run.md)
-    (`layerbn init my-study`).
+    The example project contains a completed `variables.xlsx`. To create it, run
+    `layerbn init my-study` (see [Your first run](../start/first-run.md)).
 
 [Next: choose the settings :material-arrow-right:](settings.md){ .md-button .md-button--primary }

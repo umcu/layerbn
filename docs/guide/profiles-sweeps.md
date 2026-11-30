@@ -1,11 +1,12 @@
 # Profiles and sweeps
 
-Both read the probability of the targets from the network for people with certain values,
-with a bootstrap interval. Set them up in the `analyses` block of `settings.yml`.
+Profiles and sweeps compute the probability of the targets from the network for
+participants with specified values, with a bootstrap interval. Define them in the
+`analyses` block of `settings.yml`.
 
 ## Profiles
 
-Groups you define by some of their values:
+A profile is a group defined by values of one or more variables:
 
 ```yaml
 analyses:
@@ -27,13 +28,13 @@ analyses:
 ![Profiles](../assets/example-profiles.png)
 </figure>
 
-A number is placed in the bin that contains it, and the report says which bin that was.
-`AGE: 50` means *the bin that contains 50*. A category is matched by name, and a bin can be
-written as in the bins table (`"≥ 66.7"`).
+A number is assigned to the bin that contains it, and the report lists the bin that was
+used. `AGE: 50` refers to *the bin that contains 50*. A category is matched by name. A bin
+can also be specified by its label in the bins table, for example `"≥ 66.7"`.
 
 ## Sweeps
 
-One variable moved across all its states, while others are held fixed:
+A sweep varies one variable across all its states while other variables are held fixed:
 
 ```yaml
   sweep:
@@ -49,10 +50,11 @@ One variable moved across all its states, while others are held fixed:
 ![Sweep](../assets/example-sweep.png)
 </figure>
 
-!!! warning "Hold fixed only what comes before"
+!!! warning "Fix only variables in earlier layers"
 
-    Fix only variables that come *before* the moved variable in the layer order. A fixed
-    variable between the moved variable and the target blocks the path and flattens the
-    curve. The run notes it when this happens.
+    Fix only variables that precede the varied variable in the layer order. If a fixed
+    variable lies between the varied variable and the target, it blocks the path and the
+    curve becomes flatter. The run reports this when it occurs.
 
-How to read both: [Profiles and sweeps](../results/profiles-sweeps.md).
+For interpretation, see [Profiles and sweeps](../results/profiles-sweeps.md) in Reading the
+results.

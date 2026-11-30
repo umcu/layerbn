@@ -1,28 +1,29 @@
 # Measurements over time
 
-**Most studies do not need this page.** Variables measured at baseline go in earlier layers
-and the outcome at follow-up in a later one, as in the example.
+**This page only applies to studies with repeated measurements.** In a study with baseline
+variables and an outcome at follow-up, as in the example, place the baseline variables in
+earlier layers and the outcome in a later layer.
 
-This page is for studies in which the **same variables were measured at several time
-points**, for example a score at a first, second and third visit. You can then list each
-variable once and the time points once, instead of every copy.
+If the **same variables were measured at several time points**, for example a score at a
+first, second and third visit, you can list each variable and each time point once, instead
+of listing every combination.
 
-## In the data
+## Data
 
-One column per variable and time point, with the time point as a suffix:
+Use one column per variable and time point, with the time point as a suffix:
 
 | AGE | SCORE_T0 | SCORE_T1 | SCORE_T2 | OUTCOME |
 | --- | --- | --- | --- | --- |
 | 63.2 | 41.0 | 43.5 | 40.2 | No |
 
-If your columns are named the other way around (`T0_SCORE`), set
+If the time point is a prefix (`T0_SCORE`), set
 `data: column_pattern: "{time}_{variable}"` in `settings.yml`.
 
-## In variables.xlsx
+## variables.xlsx
 
 === "layers"
 
-    Mark the layer as `repeated`:
+    Set `repeated` to `yes` for the layer:
 
     | layer | repeated |
     | --- | --- |
@@ -40,11 +41,12 @@ If your columns are named the other way around (`T0_SCORE`), set
     | SCORE | Scores | |
     | OUTCOME | Outcome | |
 
-    `times` limits a variable to some time points, such as `T0; T2`. Empty means all.
+    `times` restricts a variable to specific time points, for example `T0; T2`. If empty, all
+    time points are used.
 
 === "timepoints"
 
-    One row per time point, in time order:
+    Add one row per time point, in chronological order:
 
     | time | label |
     | --- | --- |
@@ -52,9 +54,9 @@ If your columns are named the other way around (`T0_SCORE`), set
     | T1 | Second visit |
     | T2 | Third visit |
 
-## What layerbn makes of it
+## Expansion into layers
 
-The repeated layer is expanded into one layer per time point, in time order:
+A repeated layer is expanded into one layer per time point, in chronological order:
 
 ```mermaid
 flowchart LR
@@ -66,24 +68,26 @@ flowchart LR
     style O fill:#f6e3e5,stroke:#b2182b,color:#1f2328
 ```
 
-If several layers are repeated, they must follow each other on the `layers` sheet. They are
-expanded together, one block per time point. In the figures each repeated variable keeps the
-same row at every time point.
+Several repeated layers must be adjacent on the `layers` sheet. They are expanded together,
+with one block per time point. In the figures, each repeated variable has the same position
+at every time point.
 
-In `settings.yml`, `Scores` stands for the layer at every time point, and
-`Scores (Second visit)` for one of them.
+In `settings.yml`, `Scores` refers to the layer at all time points, and
+`Scores (Second visit)` refers to the layer at one time point.
 
-## Reading the result
+## Interpretation
 
-- **Arcs between the same variable at consecutive time points** are usually stable and large.
-  They show persistence, and are not a finding in themselves.
-- **Arcs that skip a time point** mean the earlier value adds something beyond the one in
-  between. They can reflect measurement error in the intermediate value.
-- **Order within a time point** is an assumption, as between layers. If you do not hold it,
-  put the variables in one layer.
+- **Arcs between the same variable at consecutive time points** are usually strong and
+  stable. They reflect persistence and are not a finding in themselves.
+- **Arcs that skip a time point** indicate that the earlier value is associated with the later
+  value beyond the intermediate value. This can also be caused by measurement error in the
+  intermediate value.
+- **The order within a time point** is an assumption, as is the order between layers. If the
+  order is unknown, place the variables in the same layer.
 
-!!! info "What it does not model"
+!!! info "Limitations"
 
     The network describes the joint distribution of the variables at the time points. It does
-    not model trajectories, change scores, measurement error or latent variables. Every
-    participant needs every variable at every time point.
+    not model trajectories, change scores, measurement error or latent variables. Missing
+    values at a time point are handled as described in [Missing values](missing.md); the
+    `missing` setting of a variable applies to all its time points.

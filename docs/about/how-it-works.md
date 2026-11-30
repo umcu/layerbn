@@ -1,6 +1,6 @@
 # How it works
 
-What happens between `layerbn run` and the report, step by step.
+This page describes the steps that `layerbn run` performs to produce the report.
 
 ```mermaid
 flowchart TD
@@ -15,62 +15,65 @@ flowchart TD
 
 ## 1 · Check
 
-The settings, the variables table and the data are read and checked against each other:
-every name must exist, every layer must have variables, rules must not contradict each other
-or the layer order, and the data must be complete. Problems stop the run with a message that
-says what to change.
+The settings, the variables table and the data are read and checked for consistency. Each
+name must exist, each layer must contain variables, and the rules must not conflict with
+each other or with the layer order. Missing values are handled as specified for each
+variable (see [Missing values](../guide/missing.md)). If a problem is found, the run stops
+with a message that describes the correction.
 
 ## 2 · Bin
 
-Continuous variables are cut into bins (quantile by default, or your own cut points), and
-categorical variables are used as they are. The bins are computed **once, from all data**,
-and reused in every bootstrap resample, so that every resample describes the same
-categories.
+Continuous variables are divided into bins, by quantiles (the default) or by specified
+cut-off values. Categorical variables are used as they are. The bins are computed **once,
+from the complete data**, and are used in every bootstrap resample, so that all resamples
+use the same categories.
 
 ## 3 · Learn the structure
 
-The network is learned by score-based search with [pyAgrum](https://pyagrum.gitlab.io/):
+The network is learned by a score-based search with [pyAgrum](https://pyagrum.gitlab.io/):
 
 - **Score**: K2 (default), BDeu or BIC. For BIC, a small smoothing prior is added; K2 and
-  BDeu carry their own.
+  BDeu include their own prior.
 - **Search**: tabu search (default) or greedy hill climbing.
-- **At most** `max_parents` parents per variable.
+- **Maximum** of `max_parents` parents per variable.
 
-**The layer order is enforced as a hard constraint.** Before the search, every arc that would
-run from a later layer to an earlier one is forbidden, and so is every arc inside a layer with
-`arcs_within: no`. Your `forbid` rules are added to that list, and `require`, `no_parents` and
-`no_children` are passed to the learner as they are. The search can only choose among the
-arcs that remain.
+**The layer order is a hard constraint.** Before the search, all arcs from a later layer to
+an earlier layer are forbidden, as are all arcs within a layer with `arcs_within: no`. The
+`forbid` rules are added to this list, and the `require`, `no_parents` and `no_children`
+rules are passed to the learning algorithm. The search can only select from the remaining
+arcs.
 
 ## 4 · Resample
 
-The participants are drawn with replacement, `resamples` times, and the structure and the
-probability tables are learned again on each sample, with the same bins and rules. Resample
-`i` uses the seed `seed + i`, so a run is reproducible. The share of resamples that contain an
+Participants are drawn with replacement `resamples` times. For each sample, the structure
+and the probability tables are learned again with the same bins and rules. Resample `i` uses
+the seed `seed + i`, so the run is reproducible. The proportion of resamples that contain an
 arc is its [stability](../results/stability.md).
 
 ## 5 · Analyse
 
-On the network learned from all data:
+The following analyses use the network learned from the complete data:
 
-- **Mutual information** of each arc and of each variable with each target, from exact
-  inference in the fitted network, with each variable's relation to the target.
-- **Profiles and sweeps**: the values are entered as evidence and the targets are read off,
-  in every bootstrap network, giving a mean and a 2.5 to 97.5 percentile interval.
+- **Mutual information** of each arc and of each variable with each target, computed by
+  exact inference in the fitted network, and the relation of each variable to the target.
+- **Profiles and sweeps**: the specified values are set as evidence and the probabilities of
+  the targets are computed in each bootstrap network. The result is a mean and a 2.5th to
+  97.5th percentile interval.
 
-## 6 · Write
+## 6 · Write the output
 
-Figures (PNG and PDF), tables (CSV and one Excel file), each network (`.bifxml`, readable by
-other Bayesian network software), the interactive explorer, a copy of the inputs with
-checksums, and the report with a methods paragraph.
+The run writes figures (PNG and PDF), tables (CSV and one Excel file), each network
+(`.bifxml`, which can be read by other Bayesian network software), the interactive explorer,
+copies of the input files with checksums, and the report with the methods paragraph.
 
-## Guarantees the tests check
+## Tests
 
-The test suite runs on every change. Among other things it checks that:
+The test suite runs on every change. Among other things, it checks that:
 
-- no learned network, and no bootstrap resample, contains an arc against the layer order;
+- no learned network and no bootstrap resample contains an arc that conflicts with the layer
+  order;
 - the structure of the simulated example is recovered;
-- the same settings and seed give the same network and the same frequencies;
-- the bin edges for the example have not moved with a dependency update;
-- the explorer's in-browser inference agrees with pyAgrum;
-- the command line works from `init` to `report.html`, from an installed package.
+- the same settings and seed result in the same network and the same frequencies;
+- the bin edges for the example do not change after a dependency update;
+- the inference in the explorer agrees with pyAgrum;
+- the command-line interface works from `init` to `report.html` in an installed package.

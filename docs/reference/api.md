@@ -1,18 +1,18 @@
 # Python API
 
-Generated from the docstrings in the code. For a short introduction, see
+This page is generated from the docstrings in the code. For a short introduction, see
 [From Python](../guide/python.md).
 
 | Module | Contents |
 | --- | --- |
-| `layerbn.analysis` | `Analysis`: the whole analysis, from files or from a data frame. |
-| `layerbn.figures` | Every figure, and `save_figure`. |
+| `layerbn.analysis` | `Analysis`: the complete analysis, from files or from a data frame. |
+| `layerbn.figures` | All figures, and `save_figure`. |
 | `layerbn.project` | `load_project`: settings and variables table, checked against each other. |
 | `layerbn.design` | `load_design`: the variables table. |
 | `layerbn.settings` | `load_settings`: `settings.yml`. |
-| `layerbn.runner` | `run_project`: what `layerbn run` calls. |
+| `layerbn.runner` | `run_project`: the function called by `layerbn run`. |
 | `layerbn.explorer` | The interactive explorer. |
-| `layerbn.bn_utils` | Structure learning and bootstrap. Knows nothing about what a variable means. |
+| `layerbn.bn_utils` | Structure learning and bootstrap, independent of the study design. |
 | `layerbn.inference` | Mutual information and relations to a target. |
 | `layerbn.discretisation` | Binning and bin labels. |
 

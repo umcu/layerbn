@@ -1,53 +1,56 @@
 # Arc stability
 
-The **stability** of an arc is the share of bootstrap resamples in which the learned network
-contains it. In each resample, participants are drawn with replacement, and the structure and
-the probability tables are learned again, with the same rules and the same bins.
+The **stability** of an arc is the proportion of bootstrap resamples in which the learned
+network contains the arc. In each resample, participants are drawn with replacement, and the
+structure and probability tables are learned again with the same rules and bins.
 
 <figure markdown>
 ![Arc stability](../assets/example-stability.png)
-<figcaption>Every arc found in any resample, with the share of resamples that contained it.
-The colour of the bar says whether the arc is also in the network learned from all
-data.</figcaption>
+<figcaption>All arcs learned in at least one resample, with the proportion of resamples that
+contain each arc. The bar colour shows whether the arc is also in the network learned from the
+complete data.</figcaption>
 </figure>
 
 <div class="lb-isnot" markdown>
 <div markdown>
 
-#### It is
+#### Stability is
 
-How sensitive the presence of an arc is to **which participants** happen to be in the
-sample, under this learner and these settings.
+A measure of how sensitive the presence of an arc is to **the selection of participants**,
+for the learning algorithm and settings used.
 
 </div>
 <div markdown>
 
-#### It is not
+#### Stability is not
 
-- a p-value, or the probability that the arc is real;
+- a p-value, or the probability that the arc exists;
 - an effect size;
-- independent of the settings: bins, score, maximum parents, search and sample size all
-  change it.
+- independent of the settings. Bins, score, maximum number of parents, search algorithm and
+  sample size all affect it.
 
 </div>
 </div>
 
-!!! warning "There is no threshold"
+!!! warning "No threshold"
 
-    No frequency makes an arc "real". Report the frequency of every arc you discuss. Reporting
-    only arcs above a cut-off hides how many were close to it.
+    There is no stability threshold above which an arc can be considered real. Report the
+    stability of each arc that you discuss. Reporting only arcs above a threshold hides the
+    number of arcs close to it.
 
-## What moves the numbers
+## Factors that affect stability
 
-- **Alternatives split the stability.** If two correlated variables can each explain a third,
-  each arc may appear in about half the resamples. Neither is then unimportant: the
-  information is shared between them.
+- **Alternative arcs.** If two correlated variables can each explain a third variable, each
+  arc may be learned in about half of the resamples. This does not mean that either variable
+  is unimportant; the information is shared between them.
 - **Strongly correlated variables**, such as two measurements of the same quantity, are
-  almost always connected. That is expected, not a finding.
-- **`In network` and `Frequency` are different questions.** One is the single network learned
-  from all data, the other how often the arc returns. An arc can be in that network and
-  return rarely, or the reverse. Report the frequency.
-- **Failed fits** count as resamples without arcs, and the report says how many failed. Many
-  failures mean the data are too thin for the settings.
-- **The number of resamples** sets the precision. At 50%, the standard error is about
-  5 percentage points with 100 resamples and about 11 with 20.
+  almost always connected. This is expected and is not a finding.
+- **`In network` and `Frequency`.** `In network` shows whether the arc is in the network
+  learned from the complete data. `Frequency` is the proportion of resamples that contain the
+  arc. An arc can be in the network and have a low frequency, or the reverse. Report the
+  frequency.
+- **Failed fits** are counted as resamples without arcs, and the report states how many fits
+  failed. Many failed fits indicate that there are too few data for the settings.
+- **The number of resamples** determines the precision. At a stability of 50%, the standard
+  error is about 5 percentage points with 100 resamples and about 11 percentage points with
+  20 resamples.
