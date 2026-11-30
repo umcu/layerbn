@@ -310,10 +310,18 @@ the font.
 
 ## Installation and run time
 
+### `ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'`
+
+The `pip` command belongs to an older Python installation, often the Python 3.9 included with
+Apple's developer tools. Install with `python3 -m pip install ...` instead of `pip install ...`
+(on Windows, `python -m pip`). See [Install](../start/install.md#2-install-layerbn).
+
 ### `layerbn: command not found` or `not recognized`
 
-The folder where pip installs commands is not on your PATH. Use `python -m layerbn` instead
-of `layerbn` (on macOS, `python3 -m layerbn`).
+The folder where pip installs commands is not on your PATH. The installation output then
+contains the warning `The script layerbn is installed in '...' which is not on PATH`. Use
+`python3 -m layerbn` instead of `layerbn` (on Windows, `python -m layerbn`), or add the folder
+to your PATH as described in [Install](../start/install.md#3-verify-the-installation).
 
 ### `error: externally-managed-environment` during installation
 

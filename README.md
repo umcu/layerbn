@@ -64,9 +64,12 @@ a new one.
 
 ### 2. Install layerbn
 
-```bash
-python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
-```
+| macOS | Windows |
+| --- | --- |
+| `python3 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"` | `python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"` |
+
+Use `python3 -m pip`, not `pip`. On macOS, `pip` often belongs to an older Python version
+than `python3`.
 
 To verify the installation, enter:
 
@@ -74,8 +77,9 @@ To verify the installation, enter:
 layerbn --help
 ```
 
-If the output is `command not found`, use `python -m layerbn` instead of `layerbn` for all
-commands.
+If the output is `command not found`, use `python3 -m layerbn` instead of `layerbn` for all
+commands (on Windows, `python -m layerbn`). See [Common problems](#common-problems) to fix
+this permanently.
 
 ### 3. Move to a working folder
 
@@ -192,10 +196,25 @@ estimate causal effects.
 ## Common problems
 
 <details>
+<summary><code>ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'</code></summary>
+
+The `pip` command belongs to an older Python installation, often the Python 3.9 included with
+Apple's developer tools. Install with `python3 -m pip install ...` instead of `pip install ...`.
+</details>
+
+<details>
 <summary><code>layerbn: command not found</code> (or "not recognized")</summary>
 
-layerbn is installed, but the folder where pip installs commands is not on your PATH. Use
-`python -m layerbn` instead of `layerbn` (on macOS, `python3 -m layerbn`).
+layerbn is installed, but the folder where pip installs commands is not on your PATH. The
+installation output then warns that the script is installed in a folder that is not on PATH,
+for example `~/Library/Python/3.13/bin`. Use `python3 -m layerbn` instead of `layerbn` (on
+Windows, `python -m layerbn`), or add the folder to your PATH on macOS (replace `3.13` with
+your Python version):
+
+```bash
+echo 'export PATH="$HOME/Library/Python/3.13/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
 </details>
 
 <details>
