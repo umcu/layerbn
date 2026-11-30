@@ -1,30 +1,30 @@
 # The interactive explorer
 
-Every run writes each network as an interactive page next to the report:
-`results/networks/<name>_explorer.html`. It is **one file** that opens in any browser without
-Python or an internet connection, so you can send it to co-authors.
+For each network, the run creates an interactive page next to the report:
+`results/networks/<name>_explorer.html`. The page is a **single file** that opens in any
+browser without Python or an internet connection, and can be shared with co-authors.
 
-[:material-fullscreen: Open full screen](../generated/example-explorer.html){ .md-button target="_blank" }
+[:material-fullscreen: Open in full screen](../generated/example-explorer.html){ .md-button target="_blank" }
 
 <iframe class="lb-embed" src="../../generated/example-explorer.html" title="Interactive network explorer" loading="lazy"></iframe>
 
-| Do | To |
+| Action | Result |
 | --- | --- |
-| Click a state | Enter it as evidence. Every other distribution updates to its posterior; the grey tick is the prior. |
-| ++shift++ + click a second state | "One of these states", for example either of two age bins. |
-| Click a variable's name | See its conditional probability table. |
-| Clear evidence | Start again. |
-| Find variable | Highlight a variable in a large network. |
+| Click a state | Sets the state as evidence. All other distributions are updated to the posterior. The grey tick shows the prior. |
+| ++shift++ + click another state | Sets evidence for "one of these states", for example one of two age groups. |
+| Click the name of a variable | Shows its conditional probability table. |
+| Clear evidence | Removes all evidence. |
+| Find variable | Highlights a variable in a large network. |
 
-Arcs are coloured by bootstrap stability, as in the network figure. The inference is exact
-(variable elimination on the network's own tables), runs in the page, and is tested against
-pyAgrum.
+Arcs are coloured by bootstrap stability, as in the network figure. Inference is exact
+(variable elimination on the probability tables of the network) and runs in the browser.
+The results are tested against pyAgrum.
 
-!!! warning "Conditioning, not intervening"
+!!! warning "Conditioning, not intervention"
 
-    Clicking a state shows what the network expects for people who *have* that state. It does
-    not show what would happen if you *changed* it. The arcs are associations in the order
-    you assumed.
+    Setting a state shows the expected distributions for participants who *have* that state.
+    It does not show the effect of *changing* the state. The arcs represent associations in
+    the assumed order.
 
-From Python, `study.explore("all_variables")` shows the same page inside a notebook. See
+In Python, `study.explore("all_variables")` shows the same page in a notebook. See
 [From Python](python.md).

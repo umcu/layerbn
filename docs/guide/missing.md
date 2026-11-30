@@ -1,20 +1,19 @@
 # Missing values
 
-Most cohorts have empty cells. layerbn offers three ways to deal with them, and you can choose
-**per variable**.
+layerbn provides three options for empty cells. You can set the option for all variables
+or **for each variable separately**.
 
-| Choice | What happens | Use it when |
+| Option | Effect | Use when |
 | --- | --- | --- |
-| `error` (default) | The check stops and lists how many values are missing in which variable. | You want to decide consciously, variable by variable. |
-| `category` | The empty cells become a state of their own, **`Missing`**, which the network models like any other value. Nobody is dropped. | Being missing can itself **mean something**: a test not done because the person was too ill, a questionnaire not returned, a measurement skipped for a clinical reason. |
-| `drop_rows` | Participants without a value for this variable are left out. | Values are missing for reasons unrelated to the study (a lost form, a broken device), and only a few are missing. |
+| `error` (default) | The check stops and lists the number of missing values per variable. | You want to choose an option for each variable explicitly. |
+| `category` | Empty cells become a separate state, **`Missing`**, which is modelled like any other value. No participants are excluded. | Missingness may be **informative**, for example a test that was not performed because the participant was too ill, a questionnaire that was not returned, or a measurement that was skipped for a clinical reason. |
+| `drop_rows` | Participants without a value for this variable are excluded. | Few values are missing, for reasons unrelated to the study, such as a lost form or a device failure. |
 
-Filling in values beforehand (imputation) is a fourth option, done in your own software
-before layerbn sees the data.
+Alternatively, you can impute the missing values in your own software before the analysis.
 
-## How to choose
+## Setting the option
 
-=== "For every variable"
+=== "All variables"
 
     In `settings.yml`:
 
@@ -25,56 +24,57 @@ before layerbn sees the data.
 
 === "Per variable"
 
-    In `variables.xlsx`, sheet `variables`, use the column `missing` (a dropdown). An empty
-    cell uses the setting above.
+    In `variables.xlsx`, on the `variables` sheet, use the `missing` column (a dropdown list).
+    If a cell is empty, the setting in `settings.yml` is used.
 
     | variable | layer | missing |
     | --- | --- | --- |
     | AGE | Background | |
     | SMOKING | Lifestyle | drop_rows |
-    | MMSE | Clinical | category |
-    | GAIT_SPEED | Clinical | category |
+    | SCORE_A | Clinical | category |
+    | SCORE_B | Clinical | category |
     | EVENT | Outcome | |
 
-    Here, participants without smoking status are left out; a missing MMSE or gait speed is
-    kept as `Missing`; and any missing age or outcome stops the check with a message, so you
-    notice it.
+    In this example, participants without a smoking status are excluded. Missing values of
+    score A and score B are modelled as `Missing`. A missing value for age or the outcome
+    stops the check with a message.
 
-## What it looks like
+## Display
 
-A variable with missing values kept as a category gets one more state, drawn last, in grey
-and in italics. A continuous variable is cut into groups from the values that are there, and
-`Missing` is added after them.
+A variable with missing values modelled as a category has one additional state. It is shown
+last, with a grey bar and an italic label. For a continuous variable, the groups are based on
+the observed values, and `Missing` is added after them.
 
 <figure markdown>
 ![A network with Missing states](../assets/example-missing.png)
-<figcaption>The example with missing values in Exposure B (8%) and Measure 3 (15%). Measure 3 is
-more often missing for people with the outcome, and the network keeps that information: the
-arc from Measure 3 to the outcome carries the difference between measured and missing.</figcaption>
+<figcaption>The example data with missing values in Exposure B (8%) and Measure 3 (15%).
+Measure 3 is missing more often in participants with the outcome. The arc from Measure 3 to the
+outcome includes this difference between measured and missing values.</figcaption>
 </figure>
 
-`Missing` is a state like any other everywhere in the results:
+`Missing` is treated as a regular state in all results:
 
-- In the **report**, the bins table lists it after the groups, and the run notes how many values
-  were missing in which variable.
-- In a **profile** or **sweep** you can use it as a value: `MMSE: Missing` gives the
-  probability of the outcome for people whose MMSE was not measured.
-- In the **explorer** you can click it as evidence.
+- In the **report**, the bins table lists `Missing` after the groups, and the run reports the
+  number of missing values per variable.
+- In a **profile** or **sweep**, `Missing` can be used as a value. For example,
+  `SCORE_A: Missing` gives the probability of the outcome for participants without a
+  measurement of score A.
+- In the **explorer**, `Missing` can be selected as evidence.
 
-## Reading it
+## Interpretation
 
-!!! warning "What an arc into or from `Missing` means"
+!!! warning "Arcs that involve a `Missing` state"
 
-    An arc to or from a variable with a `Missing` state may be carried by the missingness, by
-    the measured values, or by both. Look at the card or the explorer: if the outcome differs
-    mainly between *measured* and *missing*, the finding is about **who was measured**, not
-    about the value of the measurement. Report it that way.
+    An arc to or from a variable with a `Missing` state can reflect the missingness, the
+    measured values, or both. Check the distributions in the figure or the explorer. If the
+    outcome differs mainly between *measured* and *missing*, the association concerns
+    **which participants were measured**, not the measured value. Report it as such.
 
-- `category` assumes nothing about **why** values are missing; it lets the data show whether
-  being missing is related to other variables. That is its strength over dropping rows.
-- A `Missing` state with very few participants (say, under 20) is poorly estimated, like any
-  small group. Consider `drop_rows` for that variable instead.
-- With `drop_rows`, the remaining participants may differ from the ones you left out. The run
-  says how many were removed; report it.
+- `category` makes no assumption about **why** values are missing. The network shows whether
+  missingness is associated with other variables.
+- A `Missing` state with few participants (for example, fewer than 20) is estimated with low
+  precision, as is any small group. Consider `drop_rows` for that variable.
+- With `drop_rows`, the remaining participants can differ from the excluded participants. The
+  run reports the number of excluded participants. Include this number in the publication.
 
 [Back to the six steps :material-arrow-right:](index.md){ .md-button }

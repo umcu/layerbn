@@ -1,10 +1,12 @@
 # 2 · Order the variables
 
-This is the main scientific choice, and the only one layerbn cannot make for you.
+The order of the variables is a substantive decision that you make based on knowledge of
+the study. layerbn does not estimate it from the data.
 
-A **layer** is a group of variables at the same stage of the order of influence. The layers
-are put in order, and an arc may only run **within a layer or to a later layer**, never back.
-The data decide which of the allowed arcs are present.
+A **layer** is a group of variables at the same position in the assumed order. The layers
+are ordered, and an arc can only point **to a variable in the same layer or a later layer**.
+Arcs to earlier layers are not allowed. The structure learning determines which of the
+allowed arcs are included.
 
 ```mermaid
 flowchart LR
@@ -25,7 +27,7 @@ flowchart LR
     EA --> M1
     M1 --> O
     AGE --> O
-    O -. "never" .-> AGE
+    O -. "not allowed" .-> AGE
     linkStyle 4 stroke:#b2182b,stroke-dasharray:4
     style L1 fill:#e4eef7,stroke:#2166ac
     style L2 fill:#eef6fa,stroke:#7db8d7
@@ -37,58 +39,59 @@ flowchart LR
 
 !!! warning "The order is an assumption"
 
-    Every arc in the result is conditional on it. State it in your methods and be ready to
-    defend it. If the order is wrong for some pair of variables, the result is wrong for that
-    pair, and the data cannot tell you.
+    All arcs in the result depend on the order. Describe the order in the methods section and
+    the reasons for it. If the order is incorrect for a pair of variables, the result for that
+    pair is also incorrect, and the data cannot reveal this.
 
-## Questions that help
+## Choosing the order
 
-Put a variable in a later layer than another if the other can influence it, but not the
-other way around.
+Place a variable in a later layer than another variable if the other variable can influence
+it, but not the reverse.
 
 <div class="grid cards" markdown>
 
 -   :material-clock-outline: **Time**
 
-    Something measured later cannot cause something measured earlier. Baseline before
-    follow-up, always.
+    A variable measured later cannot influence a variable measured earlier. Baseline
+    variables precede follow-up variables.
 
--   :material-account-outline: **Fixed characteristics first**
+-   :material-account-outline: **Fixed characteristics**
 
-    Age and sex are not caused by anything else in the study.
+    Characteristics such as age and sex are not influenced by other variables in the study.
+    Place them in the first layer.
 
--   :material-flag-checkered: **Outcomes last**
+-   :material-flag-checkered: **Outcomes**
 
-    Exposures before outcomes. The outcome belongs in the last layer.
+    Exposures precede outcomes. Place the outcome in the last layer.
 
--   :material-equal: **Measured at the same moment?**
+-   :material-equal: **Variables measured at the same time**
 
-    Decide which can influence which, or put them in one layer and accept that the direction
-    is not known.
+    Decide which variable can influence the other, or place both in the same layer if the
+    direction is unknown.
 
 </div>
 
-## The example
+## Example
 
-| Layer | Variables | Measured | Arcs inside |
+| Layer | Variables | Measured | Arcs within the layer |
 | --- | --- | --- | --- |
 | Background | age, sex | baseline | allowed |
 | Exposures | exposure A, exposure B | baseline | allowed |
 | Baseline measures | measure 1, measure 2, measure 3 | baseline | allowed |
 | Outcome | outcome | follow-up | not allowed |
 
-## Arcs inside a layer
+## Arcs within a layer
 
-Inside a layer the data decide whether two variables are connected, but often **cannot decide
-the direction**: several directions describe the data equally well. Treat such a direction as
-arbitrary, unless you have a reason from outside the data.
+Within a layer, the data can show whether two variables are connected, but often **not the
+direction** of the arc, because several directions fit the data equally well. Do not
+interpret the direction of such an arc unless there is external evidence for it.
 
-To rule out arcs inside a layer, set `arcs_within` to `no` for it. That suits items of one
-questionnaire, or a layer of outcomes that should not be shown as causing each other.
+To prevent arcs within a layer, set `arcs_within` to `no` for that layer. This is useful
+for items of the same questionnaire, or for a layer of outcomes.
 
-!!! failure "Do not move a variable later because you expect it to matter"
+!!! failure "Do not place a variable later because you expect it to be important"
 
-    The order says what *can* influence what. It says nothing about which variable is
-    important. That is what the analysis finds out.
+    The order defines which variables can influence which. It does not express how important
+    a variable is. That is estimated by the analysis.
 
 [Next: fill in variables.xlsx :material-arrow-right:](workbook.md){ .md-button .md-button--primary }

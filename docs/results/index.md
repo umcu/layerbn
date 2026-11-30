@@ -1,56 +1,57 @@
-# What the network says
+# Interpreting the network
 
-Read this before you write up an analysis. Each page in this section takes one part of the
-report and says what it means, and what it does not.
+This section describes each part of the report, what it shows and what its limitations are.
+Read it before you describe an analysis in a publication.
 
-## A Bayesian network, briefly
+## Bayesian networks
 
-A Bayesian network is a joint probability distribution over your variables, drawn as a graph.
-Each variable has a table of probabilities for its states given the states of its parents.
-layerbn learns the graph and the tables from the data, under one restriction: **no arc runs
-against the layer order**.
+A Bayesian network is a joint probability distribution over a set of variables, represented
+as a graph. Each variable has a table with the probabilities of its states given the states
+of its parents. layerbn learns the graph and the tables from the data, with one restriction:
+**no arc can point to an earlier layer**.
 
 <div class="lb-isnot" markdown>
 <div markdown>
 
-#### An arc from A to B means
+#### An arc from A to B means that
 
-- Given the other variables in the model, B depends on A.
-- You assumed A could not be influenced by B.
-- The data support the dependence.
+- B depends on A, given the other variables in the model.
+- It was assumed that B cannot influence A.
+- The dependence is supported by the data.
 
 </div>
 <div markdown>
 
-#### It does not mean
+#### An arc from A to B does not mean that
 
-- That A causes B. That also requires the order to be right, no unmeasured common causes,
-  adequate measurements and an adequate sample.
-- That A is important. Width and stability say how strong and how certain.
+- A causes B. A causal interpretation also requires a correct order, no unmeasured common
+  causes, valid measurements and a sufficient sample size.
+- A is important. The width and stability of the arc indicate its strength and certainty.
 
 </div>
 </div>
 
-## The order is yours, the arcs are the data's
+## Order and arcs
 
-- **Between layers**, the direction comes from your order. The data decide only whether the arc
-  is there.
-- **Inside a layer**, the data decide whether there is an arc, but often not its direction.
-  Treat that direction as arbitrary, unless you have a reason from outside the data.
-- **A variable in a later layer** can never be a cause of one in an earlier layer. If that is
-  wrong for some pair, the result is wrong for that pair, and the data cannot tell you.
+- **Between layers**, the direction of an arc is determined by the order. The data only
+  determine whether the arc is present.
+- **Within a layer**, the data determine whether an arc is present, but often not its
+  direction. Do not interpret the direction unless there is external evidence for it.
+- **A variable in a later layer** cannot be a cause of a variable in an earlier layer. If the
+  order is incorrect for a pair of variables, the result for that pair is also incorrect, and
+  the data cannot reveal this.
 
-## The parts of the report
+## Parts of the report
 
 <div class="grid cards" markdown>
 
 -   [**The network figure**](network-figure.md)
 
-    Layers, arcs, widths and percentages.
+    Layers, arcs, arc widths and percentages.
 
 -   [**Arc stability**](stability.md)
 
-    How often an arc returns under resampling, and why that is not a p-value.
+    The proportion of resamples that contain an arc, and why it is not a p-value.
 
 -   [**Information about a target**](information.md)
 
@@ -58,14 +59,14 @@ against the layer order**.
 
 -   [**Profiles and sweeps**](profiles-sweeps.md)
 
-    Probabilities for groups, and what conditioning does and does not show.
+    Probabilities for groups, and the meaning of conditioning.
 
 -   [**Bins and sample size**](bins.md)
 
-    Every result depends on the bins. Look at them first.
+    All results depend on the bins. Review them first.
 
 -   [**Comparing networks**](comparing.md)
 
-    What it means when an arc changes between networks.
+    How to interpret differences between networks.
 
 </div>

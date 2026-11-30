@@ -1,9 +1,9 @@
 # Terminal basics
 
-layerbn has no windows or buttons: you give it short commands in a **terminal** (also called
-command line, shell or console). If you have never used one, this page is all you need.
+layerbn has no graphical interface. You use it by typing commands in a **terminal**, also
+called the command line, shell or console. This page covers the commands you need.
 
-## Open a terminal
+## Opening a terminal
 
 === "macOS"
 
@@ -12,65 +12,65 @@ command line, shell or console). If you have never used one, this page is all yo
 === "Windows"
 
     Press the ++windows++ key, type **PowerShell** and press ++enter++.
-    (The older *Command Prompt* also works, but the examples here are for PowerShell.)
+    Command Prompt also works, but the examples in this documentation use PowerShell.
 
-A window opens with a line that ends in `%`, `$` or `>`. That is the **prompt**: the terminal
-is waiting for you to type a command and press ++enter++.
+The terminal shows a line ending in `%`, `$` or `>`. This is the **prompt**. Type a command
+after it and press ++enter++ to run it.
 
-## Where am I?
+## The working folder
 
-A terminal always "stands" in one folder, the **working folder**. Commands look for files
-there and put new files there.
+A terminal always has a current folder, the **working folder**. Commands read files from
+this folder and write new files to it.
 
-| To | macOS | Windows |
+| Task | macOS | Windows |
 | --- | --- | --- |
-| See which folder you are in | `pwd` | `pwd` |
-| List what is in it | `ls` | `dir` |
-| Go into a folder | `cd my-study` | `cd my-study` |
-| Go up one folder | `cd ..` | `cd ..` |
-| Go to your Documents | `cd ~/Documents` | `cd $HOME\Documents` |
-| Open a file as if you double-clicked it | `open results/report.html` | `start results\report.html` |
-| Open the current folder in Finder / Explorer | `open .` | `explorer .` |
+| Show the current folder | `pwd` | `pwd` |
+| List the contents of the folder | `ls` | `dir` |
+| Move into a folder | `cd my-study` | `cd my-study` |
+| Move up one folder | `cd ..` | `cd ..` |
+| Move to the Documents folder | `cd ~/Documents` | `cd $HOME\Documents` |
+| Open a file in its default application | `open results/report.html` | `start results\report.html` |
+| Open the current folder in Finder or Explorer | `open .` | `explorer .` |
 
-!!! tip "Let the computer type the path"
+!!! tip "Entering a path"
 
-    Type `cd` followed by a space, then **drag the folder** from Finder or Explorer into the
-    terminal window. The full path appears. Press ++enter++.
+    Type `cd` and a space, then drag the folder from Finder or Explorer into the terminal
+    window. The terminal inserts the full path. Press ++enter++.
 
-    Also: press ++tab++ while typing a folder or file name and the terminal completes it.
+    You can also press ++tab++ while typing a file or folder name to complete it.
 
-!!! warning "Spaces in folder names"
+!!! warning "Paths with spaces"
 
-    A folder like `My analyses` or a OneDrive path such as
-    `OneDrive - UMC Utrecht` contains spaces. Put such a path in quotes, or the terminal reads
-    it as several words:
+    Folder names such as `My analyses` or `OneDrive - UMC Utrecht` contain spaces. Enclose
+    these paths in quotes; otherwise the terminal reads them as separate words:
 
     ```bash
     cd "$HOME/Library/CloudStorage/OneDrive-UMCUtrecht/My analyses"
     ```
 
-    (Inside quotes, write `$HOME` for your home folder: `~` only works without quotes.)
+    Inside quotes, use `$HOME` for your home folder. `~` only works without quotes.
 
-    Dragging the folder in (tip above) adds the quotes or escapes for you.
+    When you drag a folder into the terminal, the quotes or escape characters are added
+    automatically.
 
-## Commands you will use
+## layerbn commands
 
-| Command | Does |
+| Command | Description |
 | --- | --- |
-| `layerbn init my-study` | Create a project folder with a worked example |
-| `layerbn init my-cohort --blank` | Create an empty project for your own data |
-| `cd my-cohort` | Move into the project |
-| `layerbn check --figure` | Check your files and data, and draw your layers |
-| `layerbn run --fast` | A quick trial run |
-| `layerbn run` | The run you report |
+| `layerbn init my-study` | Create a project folder with the example study |
+| `layerbn init my-cohort --blank` | Create an empty project folder for your own data |
+| `cd my-cohort` | Move into the project folder |
+| `layerbn check --figure` | Check the files and data, and draw the layers |
+| `layerbn run --fast` | Run a quick trial analysis |
+| `layerbn run` | Run the full analysis |
 
-Run `check` and `run` **inside the project folder** (after `cd my-cohort`). From elsewhere,
-give the folder: `layerbn run my-cohort`.
+Run `check` and `run` from inside the project folder. From another folder, add the
+project folder to the command, for example `layerbn run my-cohort`.
 
-??? question "I closed the terminal. Where was I?"
+??? question "Continuing after closing the terminal"
 
-    Nothing is lost: everything is in files. Open a new terminal and `cd` to your project folder
-    again. If you used a private Python environment (see [Install](install.md)), activate it
-    again first.
+    All work is saved in files. Open a new terminal and use `cd` to move to the project
+    folder. If you installed layerbn in a virtual environment (see [Install](install.md)),
+    activate it first.
 
 [Next: install layerbn :material-arrow-right:](install.md){ .md-button .md-button--primary }

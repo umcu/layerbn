@@ -4,53 +4,58 @@
 ![The network figure](../assets/example-network.png)
 </figure>
 
-Read it **from the top down**: the first layer is the top row, the outcome the bottom row. No
-arc points upwards.
+The figure is read **from top to bottom**. The first layer is the top row and the outcome is
+the bottom row. No arc points upward.
 
-| Mark | Means |
+| Element | Meaning |
 | --- | --- |
-| Row | A layer, named in the left margin. Rows are in causal order. |
-| Layer **colour** | The layer's place in the order, along the RdBu palette: blue for the first layer, red for the last. |
-| **Card** | A variable: its name, and its distribution in the fitted network as one bar per state, with the probability. |
+| Row | A layer. The layer name is shown in the left margin. The rows follow the assumed order. |
+| Layer **colour** | The position of the layer in the order, on the RdBu scale: blue for the first layer, red for the last. |
+| **Card** | A variable, with its name and its distribution in the fitted network. Each state has a bar and a probability. |
 | **Solid** title strip | A target. |
-| Arc **width** | Mutual information between the two variables, in bits, in the fitted network. Square-root scale. The legend gives the largest. |
-| Arc **darkness** | Darker: found in a larger share of the bootstrap resamples. |
-| **Percentage** beside an arc | That share, as a number. Each sits on its own arc, clear of the variables and of the other percentages. |
-| **Dashed** arc | Found in fewer than half of the resamples. |
+| Arc **width** | The mutual information between the two variables in the fitted network, in bits, on a square-root scale. The legend shows the largest value. |
+| Arc **shade** | The proportion of bootstrap resamples that contain the arc. Darker arcs were learned in more resamples. |
+| **Percentage** next to an arc | The same proportion as a number. |
+| **Dashed** arc | An arc learned in fewer than half of the resamples. |
 
-Arcs that skip a layer are routed through the gaps between cards, so an arc never hides behind
-one. Arcs inside a layer arch above its row. The arcs at one edge of a card are spread along it.
+Arcs that skip a layer are routed between the cards, so that they do not pass behind a
+card. Arcs within a layer are drawn as curves above the row. Arcs that meet the same edge of
+a card are distributed along that edge.
 
-!!! note "The bars are the model's distribution"
+!!! note "The bars show the model distribution"
 
-    Each card shows the marginal distribution implied by the fitted network, not the counts in
-    the data. For a variable with parents the two can differ slightly, because the probability
-    tables are estimated with a prior. The bins figure in the report shows the data themselves.
+    Each card shows the marginal distribution of the fitted network, not the observed
+    frequencies. For a variable with parents, the two can differ slightly, because the
+    probability tables are estimated with a prior. The bins figure in the report shows the
+    observed frequencies.
 
-## Width and darkness answer different questions
+## Width and shade
+
+Width and shade represent different properties of an arc.
 
 <div class="lb-isnot" markdown>
 <div markdown>
 
 #### Wide and light
 
-Much information in the fitted network, but **not stable**: another sample could have given
-a different structure.
+The arc carries much information in the fitted network, but is **not stable**. A different
+sample could result in a different structure.
 
 </div>
 <div markdown>
 
 #### Narrow and dark
 
-**Stable**, found in nearly every resample, but it carries little information.
+The arc is **stable** and is learned in almost every resample, but carries little
+information.
 
 </div>
 </div>
 
-Report both. The percentages are in `tables/arcs_<network>.csv`, with the mutual information
-of every arc.
+Report both properties. The percentages and the mutual information of each arc are in
+`tables/arcs_<network>.csv`.
 
-!!! tip "Focus on one variable"
+!!! tip "Highlighting a variable"
 
-    In Python, `figures.network_figure(study, highlight=["OUTCOME"])` fades every arc that
-    does not touch the outcome. See [From Python](../guide/python.md).
+    In Python, `figures.network_figure(study, highlight=["OUTCOME"])` fades all arcs that are
+    not connected to the outcome. See [From Python](../guide/python.md).

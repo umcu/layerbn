@@ -1,10 +1,10 @@
 # Install
 
-You install layerbn once. It takes about five minutes.
+Installation takes about five minutes and only needs to be done once.
 
-## 1. Check that you have Python
+## 1. Check the Python version
 
-Open a terminal ([how?](terminal.md)) and type:
+Open a terminal (see [Terminal basics](terminal.md)) and enter:
 
 === "macOS"
 
@@ -18,23 +18,24 @@ Open a terminal ([how?](terminal.md)) and type:
     python --version
     ```
 
-You should see `Python 3.11.x` or higher (3.12, 3.13). If so, go to step 2.
+layerbn requires Python 3.11 or later. If the output is `Python 3.11.x` or higher, continue
+with step 2.
 
-??? failure "An error, or an older version"
+??? failure "Python is not found or the version is older than 3.11"
 
-    Install a current Python from [python.org/downloads](https://www.python.org/downloads/).
+    Download and install Python from [python.org/downloads](https://www.python.org/downloads/).
 
-    - **Windows**: tick **"Add python.exe to PATH"** at the bottom of the first screen of the
-      installer. Without it, the terminal cannot find Python.
-    - **macOS**: run the installer, then also double-click *Install Certificates* in the
-      Python folder under Applications.
+    - **Windows**: on the first screen of the installer, select **Add python.exe to PATH**.
+      Otherwise the terminal cannot find Python.
+    - **macOS**: after the installation, open the Python folder in Applications and
+      double-click *Install Certificates*.
 
-    Then **close the terminal and open a new one**, and check again.
+    Close the terminal, open a new one and check the version again.
 
-!!! note "`python` or `python3`?"
+!!! note "`python` or `python3`"
 
-    On macOS the commands are usually `python3` and `pip3`, on Windows `python` and `pip`. This
-    documentation writes `python`; type `python3` on a Mac.
+    On macOS the commands are usually `python3` and `pip3`; on Windows they are `python` and
+    `pip`. This documentation uses `python`. On macOS, use `python3` instead.
 
 ## 2. Install layerbn
 
@@ -42,27 +43,28 @@ You should see `Python 3.11.x` or higher (3.12, 3.13). If so, go to step 2.
 python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
 ```
 
-This downloads layerbn and the packages it uses, and takes a minute or two. You do not need
-`git` or a GitHub account.
+This installs layerbn and its dependencies, which takes one to two minutes. Git and a
+GitHub account are not required.
 
-## 3. Check that it works
+## 3. Verify the installation
 
 ```bash
 layerbn --help
 ```
 
-You should see a short description and the commands `init`, `check`, `run` and `migrate`.
+The output lists the commands `init`, `check`, `run` and `migrate`.
 
 ??? failure "`layerbn: command not found` or `not recognized`"
 
-    layerbn is installed, but the folder pip puts commands in is not on your PATH. Type
-    `python -m layerbn` instead of `layerbn` (on a Mac `python3 -m layerbn`), here and
-    everywhere in this documentation. It does exactly the same.
+    layerbn is installed, but the folder where pip places commands is not on your PATH.
+    Use `python -m layerbn` instead of `layerbn` (on macOS, `python3 -m layerbn`). This works
+    for every command in this documentation.
 
 ??? failure "`error: externally-managed-environment`"
 
-    Your Python (often Homebrew Python on a Mac, or Python on Linux) does not allow installing
-    packages into it. Create a private environment for layerbn once:
+    Some Python installations, such as Homebrew Python on macOS and the system Python on
+    Linux, do not allow packages to be installed directly. Create a virtual environment for
+    layerbn:
 
     === "macOS / Linux"
 
@@ -80,42 +82,42 @@ You should see a short description and the commands `init`, `check`, `run` and `
         python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
         ```
 
-        If PowerShell refuses to run the activation script, run this once and try again:
+        If PowerShell does not allow the activation script to run, enter the following
+        command once and try again:
         `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
-    The prompt now starts with `(layerbn-env)`. In every new terminal, run the `activate` line
-    again before using layerbn.
+    The prompt now starts with `(layerbn-env)`. Run the `activate` command again in each new
+    terminal before you use layerbn.
 
-??? failure "An error about permissions, a proxy or SSL certificates"
+??? failure "Errors about permissions, a proxy or SSL certificates"
 
-    On a managed (hospital or university) computer, installing may be restricted. Try adding
-    `--user` to the install command. If that does not help, ask your IT department to install
-    Python packages from PyPI and GitHub, or use the private environment described above.
+    Installation can be restricted on computers managed by a hospital or university. Add
+    `--user` to the install command. If the error persists, ask your IT department for
+    permission to install Python packages from PyPI and GitHub, or use a virtual environment
+    as described above.
 
-## Optional extras
+## Optional packages
 
-Only if you need them:
-
-| You want to | Install |
+| Purpose | Command |
 | --- | --- |
-| Read Parquet data files | `python -m pip install pyarrow` |
-| Read SPSS (`.sav`) data files | `python -m pip install pyreadstat` |
-| Use the optional Jupyter notebook | `python -m pip install jupyterlab` |
+| Read Parquet files | `python -m pip install pyarrow` |
+| Read SPSS (`.sav`) files | `python -m pip install pyreadstat` |
+| Use the Jupyter notebook | `python -m pip install jupyterlab` |
 
-CSV, Excel and Stata files work without extras.
+CSV, Excel and Stata files do not require additional packages.
 
 ## Updating
 
-Run the install command again with `--upgrade`:
+To update layerbn, run the install command with `--upgrade`:
 
 ```bash
 python -m pip install --upgrade "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
 ```
 
-!!! info "A fixed version for a paper"
+!!! info "Installing a specific version"
 
-    The command above installs the newest version. To install one released version exactly,
-    replace `heads/main` with `tags/` and the version, for example `tags/v3.0.0`. Report the
-    version you used; it is printed at the end of every report.
+    The command above installs the latest version. To install a released version, replace
+    `heads/main` with `tags/` followed by the version, for example `tags/v3.0.0`. Report the
+    version in your publication. It is listed at the end of each report.
 
 [Next: your first run :material-arrow-right:](first-run.md){ .md-button .md-button--primary }

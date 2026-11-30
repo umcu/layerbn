@@ -1,8 +1,8 @@
 # Several networks
 
-Fit more than one network in one run, to see what changes when you leave out a layer or a
-variable. Each network is learned and bootstrapped on its own, and the report compares the
-stability of every arc between them.
+A single run can fit several networks, for example to assess the effect of leaving out a
+layer or a variable. Each network is learned and bootstrapped separately, and the report
+compares the stability of each arc across the networks.
 
 ```yaml
 networks:
@@ -12,21 +12,22 @@ networks:
   - name: without_exposures
     description: The same, without the exposure layer.
     exclude_layers: [Exposures]
-    resamples: 50              # optional: its own number of resamples
+    resamples: 50              # optional: number of resamples for this network
 ```
 
-| Key | Meaning |
+| Key | Description |
 | --- | --- |
 | `name` | Used in file names and in the report. |
 | `description` | Shown in the report. |
-| `exclude_layers` | Layers left out. The rest keep their order. |
-| `exclude_variables` | Single variables left out. |
+| `exclude_layers` | Layers to leave out. The order of the other layers is unchanged. |
+| `exclude_variables` | Individual variables to leave out. |
 | `resamples` | Overrides `bootstrap: resamples` for this network. |
 
-Without a `networks` block, one network with all variables is learned. Run a single network
-with `layerbn run my-study --network without_exposures`.
+Without a `networks` block, one network with all variables is learned. To run a single
+network, use `layerbn run my-study --network without_exposures`.
 
-!!! question "What does a difference mean?"
+!!! question "Interpreting differences"
 
-    An arc that appears only when a layer is left out may be explained by that layer, for
-    example a mediator or a common cause. See [Comparing networks](../results/comparing.md).
+    An arc that is only present when a layer is left out may be explained by a variable in
+    that layer, such as a mediator or a common cause. See
+    [Comparing networks](../results/comparing.md).

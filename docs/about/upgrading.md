@@ -1,28 +1,29 @@
 # Upgrading from version 2
 
-Version 3 describes an analysis in two files instead of three, and no layer has a special
-meaning any more. Convert an existing version 2 analysis with one command:
+In version 3, an analysis is described in two files instead of three, and layers no longer
+have special roles. To convert a version 2 analysis, run:
 
 ```bash
 layerbn migrate spec.yml
 ```
 
-It writes `settings.yml` and `variables.xlsx` to a new folder `migrated` (or `--out FOLDER`).
-Check the result with `layerbn check migrated --figure` before running it.
+The command writes `settings.yml` and `variables.xlsx` to a new folder `migrated`, or to the
+folder given with `--out FOLDER`. Check the result with `layerbn check migrated --figure`
+before you run it.
 
-## What changes
+## Changes
 
 | Version 2 | Version 3 |
 | --- | --- |
 | `spec.yml` + `config.yml` | `settings.yml` + `variables.xlsx` |
-| Layer roles `outcome` and `selection` | Gone. Mark variables of interest as `target`; use `arcs_within: no` and rules where needed. |
-| Arcs from outcomes into dropout, added after learning | Written as `require` and `forbid` rules by `migrate`, and learned with the rest. |
+| Layer roles `outcome` and `selection` | Removed. Mark variables of interest as `target`, and use `arcs_within: no` and rules where needed. |
+| Arcs from outcomes to dropout, added after learning | Converted by `migrate` to `require` and `forbid` rules, and included in the learning. |
 | `variants`, `n_bins`, `max_indegree`, ... | `networks`, `bins`, `max_parents`, ... |
-| Conditional mutual information | Removed; the relation to the target is given instead. |
-| Graphviz figures | matplotlib figures, no Graphviz needed. |
+| Conditional mutual information | Removed. The relation to the target is reported instead. |
+| Graphviz figures | matplotlib figures. Graphviz is no longer required. |
 
-!!! warning "Results can change"
+!!! warning "Results can differ"
 
-    A required arc is now part of the learning, and pyAgrum and the bins can differ from the
-    versions you used. Do not expect identical numbers when you re-run an analysis you have
-    already reported. Read the [changelog](changelog.md) first.
+    Required arcs are now part of the learning, and the versions of pyAgrum and the bins can
+    differ from those used before. Results of an analysis that was already reported may
+    change when it is run again. See the [changelog](changelog.md).

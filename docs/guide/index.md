@@ -1,19 +1,21 @@
 # Your own study
 
-From your data table to a report you can publish, in six steps. Each step is a file you edit
-or a command you type. If you have not yet [run the example](../start/first-run.md), do that
-first: it takes ten minutes and shows you where everything goes.
+This section describes how to analyse your own data in six steps, from a data file to a
+report. Each step consists of editing a file or running a command. If you have not run the
+[example study](../start/first-run.md) yet, do so first. It takes about ten minutes and shows
+the structure of a project.
 
-## Before you start
+## Prerequisites
 
 - [ ] layerbn is [installed](../start/install.md) and `layerbn --help` works.
-- [ ] Your data are in **one table**: one row per participant, one column per variable.
-- [ ] You know, roughly, **which variables can influence which**. You will turn that into
-      layers in step 2. Discussing it with a co-author first saves time.
+- [ ] The data are in **one table**, with one row per participant and one column per variable.
+- [ ] You have an idea of **which variables can influence which**. In step 2 this becomes the
+      order of the layers. It is useful to agree on the order with your co-authors beforehand.
 
-## Create your project
+## Create a project
 
-Open a terminal, go to the folder where your analyses live, and create an empty project:
+Open a terminal, move to the folder where you store your analyses and create an empty
+project:
 
 ```bash
 cd ~/Documents                    # Windows: cd $HOME\Documents
@@ -21,19 +23,19 @@ layerbn init my-cohort --blank
 cd my-cohort
 ```
 
-That gives you:
+The project folder has this structure:
 
 ```
 my-cohort/
-├── settings.yml        HOW to analyse            → step 4
-├── variables.xlsx      WHICH variables, in which layers   → steps 2 and 3
-└── data/               your data file goes here  → step 1
+├── settings.yml        analysis settings                  → step 4
+├── variables.xlsx      variables and layers               → steps 2 and 3
+└── data/               location of the data file          → step 1
 ```
 
-Stay in this folder in the terminal: the commands in step 5 look for `settings.yml` in the
-folder you are in.
+Keep the terminal in this folder. The commands in step 5 look for `settings.yml` in the
+working folder.
 
-## The six steps
+## Steps
 
 ```mermaid
 flowchart LR
@@ -42,36 +44,36 @@ flowchart LR
     C --> D["4 · Choose the<br/>settings"]
     D --> E["5 · Check<br/>and run"]
     E --> F["6 · Report"]
-    E -. "a problem?" .-> C
+    E -. "error" .-> C
 ```
 
-| Step | You do | In | Time |
+| Step | Task | Tool | Time |
 | --- | --- | --- | --- |
-| [1 · Prepare the data](data.md) | Make one clean table and copy it to `data/` | your own software | depends on your data |
-| [2 · Order the variables](layers.md) | Decide the layers and their order | discussion with co-authors | the main scientific choice |
-| [3 · Fill in variables.xlsx](workbook.md) | One row per layer, one row per variable | Excel | 15 minutes |
-| [4 · Choose the settings](settings.md) | Set the data file name; usually nothing else | text editor | 5 minutes |
-| [5 · Check and run](check-run.md) | `layerbn check --figure`, then `layerbn run` | terminal | minutes to an hour |
-| [6 · Report](reporting.md) | Read the report; write up | your manuscript | |
+| [1 · Prepare the data](data.md) | Create one table and copy it to `data/` | statistical software | depends on the data |
+| [2 · Order the variables](layers.md) | Define the layers and their order | discussion with co-authors | |
+| [3 · Fill in variables.xlsx](workbook.md) | Add one row per layer and one row per variable | Excel | about 15 minutes |
+| [4 · Choose the settings](settings.md) | Enter the name of the data file; other settings are optional | text editor | about 5 minutes |
+| [5 · Check and run](check-run.md) | Run `layerbn check --figure`, then `layerbn run` | terminal | minutes to an hour |
+| [6 · Report](reporting.md) | Review the report and describe the analysis | manuscript | |
 
-!!! tip "Going back and forth is normal"
+!!! tip "Fixing errors"
 
-    `layerbn check` tells you what does not match yet: a misspelt column, a layer name typed
-    differently in two places, missing values. Fix it, check again. When it says the files are
-    valid, you are ready to run.
+    `layerbn check` lists any problems, such as a misspelled column name, a layer name that
+    is spelled differently in two places, or missing values. Correct the files and run the
+    check again until it reports that the files are valid.
 
-## Going further
+## Additional topics
 
-Once the basic analysis runs, these are optional:
+The following topics are optional:
 
 <div class="grid cards" markdown>
 
--   [**Missing values**](missing.md): keep them as a state of their own, or drop them.
--   [**Several networks**](networks.md): what changes when you leave out a layer.
--   [**Rules for arcs**](rules.md): forbid or require single arcs.
--   [**Profiles and sweeps**](profiles-sweeps.md): the outcome for groups you define.
--   [**Measurements over time**](repeated.md): the same variables at several visits.
--   [**The interactive explorer**](explorer.md): click through the network.
--   [**From Python**](python.md): the same analysis in a script or notebook.
+-   [**Missing values**](missing.md): model missing values as a separate state, or exclude them.
+-   [**Several networks**](networks.md): fit networks with and without certain layers.
+-   [**Rules for arcs**](rules.md): forbid or require individual arcs.
+-   [**Profiles and sweeps**](profiles-sweeps.md): the probability of the outcome in defined groups.
+-   [**Measurements over time**](repeated.md): variables measured at several visits.
+-   [**The interactive explorer**](explorer.md): set evidence and view the updated distributions.
+-   [**From Python**](python.md): run the analysis from a script or notebook.
 
 </div>

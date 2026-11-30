@@ -1,38 +1,36 @@
 # Start here
 
-These pages take you from nothing to a finished report on simulated data, in about fifteen
-minutes. You need no programming experience: you type a handful of commands and look at the
-result in your browser.
+This section explains how to install layerbn and run the example study on simulated data.
+It takes about fifteen minutes. No programming experience is required: you enter a few
+commands in a terminal and open the report in a browser.
 
 <div class="grid cards" markdown>
 
 -   :material-console:{ .lg } **1 · Terminal basics**
 
-    Never used a terminal? Five commands are all you need: how to open it, where you are,
-    and how to move to a folder.
+    How to open a terminal, check the current folder and move to another folder.
 
     [Terminal basics](terminal.md)
 
 -   :material-download:{ .lg } **2 · Install**
 
-    Check your Python, install layerbn with one command, and fix the usual problems.
+    Check the Python version, install layerbn and solve common installation problems.
 
     [Install layerbn](install.md)
 
 -   :material-play-circle-outline:{ .lg } **3 · Your first run**
 
-    Create the worked example, run it, and open the report and the interactive explorer.
+    Create the example study, run it, and open the report and the interactive explorer.
 
     [Run the example](first-run.md)
 
 </div>
 
-After that, [Your own study](../guide/index.md) takes you through the same steps with your
-own data.
+To analyse your own data afterwards, see [Your own study](../guide/index.md).
 
-!!! tip "In a hurry?"
+!!! tip "Quick start"
 
-    If you already work in a terminal:
+    If you already use a terminal:
 
     ```bash
     python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
