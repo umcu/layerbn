@@ -66,6 +66,7 @@ Once the basic analysis runs, these are optional:
 
 <div class="grid cards" markdown>
 
+-   [**Missing values**](missing.md): keep them as a state of their own, or drop them.
 -   [**Several networks**](networks.md): what changes when you leave out a layer.
 -   [**Rules for arcs**](rules.md): forbid or require single arcs.
 -   [**Profiles and sweeps**](profiles-sweeps.md): the outcome for groups you define.

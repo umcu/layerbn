@@ -123,6 +123,7 @@ nav:
       - 5 · Check and run: guide/check-run.md
       - 6 · Report: guide/reporting.md
       - Going further:
+          - Missing values: guide/missing.md
           - Several networks: guide/networks.md
           - Rules for arcs: guide/rules.md
           - Profiles and sweeps: guide/profiles-sweeps.md

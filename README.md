@@ -157,8 +157,10 @@ layerbn starts from an analysis-ready table. Check these before step 2:
   Short names without spaces work best (`AGE`, `SBP`, `MMSE`). Extra columns, such as an ID,
   are allowed and ignored.
 - **Missing values are empty cells.** Codes such as `-99`, `999` or `.` are read as real values,
-  so change them to empty first. Then either fill them in beforehand (imputation), or set
-  `missing: drop_rows` in `settings.yml` to analyse only participants with complete data.
+  so change them to empty first. Then choose, for all variables or per variable: keep them as
+  a state of their own, `Missing`, that the network models like any other value
+  (`missing: category`); leave those participants out (`missing: drop_rows`); or fill them in
+  beforehand. See [Missing values](https://umcu.github.io/layerbn/guide/missing/).
 - **Categories as words where you can:** `Female`/`Male`, `No`/`Yes`. Numeric codes work too;
   a number column with at most 10 different values is treated as categories.
 - **Continuous variables as numbers**, without units or text (`63.5`, not `63.5 yrs`). They are
@@ -223,8 +225,10 @@ including capitals. The message suggests the closest name it found.
 <details>
 <summary><code>The data has missing values</code></summary>
 
-Make the missing cells empty and impute them, or set `missing: drop_rows` in `settings.yml`.
-The message lists which variables have how many missing values.
+Set `missing: category` in `settings.yml` to keep them as a state `Missing`, or
+`missing: drop_rows` to leave those participants out. You can also choose per variable, in the
+`missing` column of `variables.xlsx`. The message lists which variables have how many missing
+values.
 </details>
 
 More in [Error messages](https://umcu.github.io/layerbn/help/troubleshooting/).

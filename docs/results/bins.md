@@ -46,9 +46,10 @@ If the sample is small, reduce the number of variables, `bins` and `max_parents`
 
 ## Missing data and loss to follow-up
 
-Missing values are not modelled. Impute them beforehand, or analyse complete cases with
-`data: missing: drop_rows`, which can bias the result; the report says how many participants
-were removed.
+Missing values can be kept as a state of their own, `Missing`, which the network models like
+any other value; participants without a value can be left out; or the values can be imputed
+beforehand. See [Missing values](../guide/missing.md) for when to use which, and how to read a
+`Missing` state.
 
 Loss to follow-up that depends on the outcome is not modelled either. To represent it, add a
 variable such as *lost to follow-up* (yes/no) in a layer after the outcome, and use

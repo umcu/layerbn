@@ -44,6 +44,10 @@ DEFAULT_COLUMN_PATTERN = "{variable}_{time}"
 
 KINDS = ("continuous", "categorical")
 
+# What to do with the missing values of a variable. `category` keeps them as a
+# state of their own, called `Missing`, that the network models like any other.
+MISSING_CHOICES = ("error", "drop_rows", "category")
+
 # Layers take colours along ColorBrewer RdBu in causal order: blue for the
 # first layer, red for the last, so the colour says where a layer sits in the
 # order. The pale middle of the palette is skipped, because a layer's colour
@@ -127,6 +131,7 @@ class VariableDef:
     cutpoints: tuple[float, ...] = ()
     times: tuple[str, ...] | None = None
     target: bool = False
+    missing: str | None = None        # None: the setting data.missing
 
 
 @dataclass(frozen=True)
@@ -155,6 +160,7 @@ class Variable:
     bins: int | None = None
     cutpoints: tuple[float, ...] = ()
     target: bool = False
+    missing: str | None = None        # None: the setting data.missing
 
 
 # ---------------------------------------------------------------------------
@@ -271,6 +277,7 @@ class Design:
                     "Variable": v.label,
                     "Column": v.column,
                     "Target": "yes" if v.target else "",
+                    "Missing values": v.missing or "",
                 })
         return pd.DataFrame(rows)
 
@@ -332,7 +339,7 @@ def _normalise_header(name: Any) -> str:
 # ---------------------------------------------------------------------------
 
 _VARIABLE_COLUMNS = ("variable", "label", "layer", "type", "bins",
-                     "cutpoints", "times", "target")
+                     "cutpoints", "times", "target", "missing")
 _LAYER_COLUMNS = ("layer", "label", "repeated", "arcs_within", "colour")
 _TIME_COLUMNS = ("time", "label")
 
@@ -546,6 +553,16 @@ def _parse_variables(frame: pd.DataFrame, source: str,
                         f"{where}, column 'times': {t!r} is not on the "
                         f"'timepoints' sheet.{did_you_mean(t, time_keys)}")
 
+        missing = _clean(get("missing"))
+        if missing is not None:
+            missing = missing.lower().replace(" ", "_")
+            missing = {"drop": "drop_rows", "missing": "category"}.get(missing, missing)
+            if missing not in MISSING_CHOICES:
+                raise DesignError(
+                    f"{where}, column 'missing': {missing!r} is not allowed. Use one of "
+                    f"{list(MISSING_CHOICES)}, or leave it empty to use the setting "
+                    f"data.missing.{did_you_mean(missing, MISSING_CHOICES)}")
+
         variables.append(VariableDef(
             name=name,
             label=_clean(get("label")) or name,
@@ -556,6 +573,7 @@ def _parse_variables(frame: pd.DataFrame, source: str,
             times=times,
             target=bool(_flag(get("target"), f"{where}, column 'target'",
                               default=False)),
+            missing=missing,
         ))
     if not variables:
         raise DesignError(f"{source}, sheet 'variables': no variables found.")
@@ -672,7 +690,8 @@ def build_design(
             members.append(Variable(
                 column=column, label=label, short_label=v.label,
                 layer="", time=t.label if t else None,
-                kind=v.kind, bins=v.bins, cutpoints=v.cutpoints, target=v.target))
+                kind=v.kind, bins=v.bins, cutpoints=v.cutpoints, target=v.target,
+                missing=v.missing))
         if not members:
             continue
 

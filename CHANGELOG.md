@@ -75,6 +75,11 @@ To convert a version 2 `spec.yml`: `layerbn migrate spec.yml`.
 * **`layerbn init --blank`** for empty tables, and a workbook with dropdown lists for layer
   names, yes/no fields and types, and an instructions sheet.
 * **`layerbn migrate`** converts a version 2 `spec.yml`.
+* **Missing values as a state of their own.** `data: missing: category` keeps empty cells as a
+  state `Missing` that the network models like any other value, so it can show whether being
+  missing is itself informative. The choice (`category`, `drop_rows` or `error`) can be made
+  per variable in a new `missing` column of the variables table. In the figures `Missing` is
+  drawn last, grey and in italics; it can be used as a value in profiles and sweeps.
 * **Per-variable binning**: `bins`, `cutpoints` (your own thresholds, for example an
   established cut-off) and `type` (`categorical` or `continuous`) in the variables table.
 * **Layers can differ in whether arcs inside them are allowed** (`arcs_within`).

@@ -36,6 +36,7 @@ directly, and at least one time point must be defined.
 | `cutpoints` | numbers separated by `;` | Thresholds that define the bins. `24; 27` gives three bins: below 24, 24 up to below 27, and 27 or higher. A comma is read as a decimal mark. Cannot be combined with `bins` or with `type: categorical`. |
 | `times` | time keys separated by `;` | Repeated layers only: the time points at which the variable was measured. Default: all. |
 | `target` | `yes` / `no` | A variable of main interest. See [targets](#targets). |
+| `missing` | `category` / `drop_rows` / `error` / empty | What to do with this variable's missing values. Empty: the setting `data: missing`. See [Missing values](../guide/missing.md). |
 
 ## Sheet `timepoints`
 

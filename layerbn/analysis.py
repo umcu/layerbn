@@ -233,7 +233,7 @@ class Analysis:
             if int(k) < 2:
                 raise ValueError(f"{name}: at least 2 bins are needed, got {k}.")
             self._bin_overrides[self.design.resolve_variable(name)] = int(k)
-        if self.project.settings.data.missing == "category":
+        if self._missing_as_state:
             self.df, self.fixed_states = self._with_missing_states(self._raw)
         self._reset_discretisation()
         return self
@@ -278,34 +278,47 @@ class Analysis:
         data = df[design.columns].copy()
         n_input = len(data)
 
+        # What to do with missing values: the variable's own `missing` column in
+        # the design table, or else the setting data.missing.
+        default = self.project.settings.data.missing
+        policy = {v.column: v.missing or default for v in design.variables}
         absent = data.isna().sum()
         absent = absent[absent > 0]
+        self._missing_as_state: list[str] = []
         if len(absent):
-            if self.project.settings.data.missing == "category":
-                self._raw = data
-                worst = ", ".join(f"{design.label(c)} ({k / n_input:.0%})"
-                                  for c, k in absent.sort_values(ascending=False).head(10).items())
-                self._note(f"{len(absent)} variable(s) have missing values, kept as a "
-                           f"'{MISSING}' state (data.missing: category): {worst}")
-            elif self.project.settings.data.missing == "drop_rows":
-                data = data.dropna()
-                self._note(
-                    f"{n_input - len(data)} of {n_input} participants have a missing "
-                    f"value in at least one variable and were removed (data.missing: "
-                    f"drop_rows). {len(data)} remain.")
-            else:
-                worst = absent.sort_values(ascending=False).head(15)
+            by_policy = {p: [c for c in absent.index if policy[c] == p]
+                         for p in ("error", "drop_rows", "category")}
+            if by_policy["error"]:
+                worst = absent[by_policy["error"]].sort_values(ascending=False).head(15)
                 table = "\n".join(
                     f"  {design.label(c)}: {int(k)} missing ({k / n_input:.0%})"
                     for c, k in worst.items())
                 raise DataError(
-                    f"The data has missing values in {len(absent)} variable(s):\n"
-                    f"{table}\n"
-                    "The network is learned from complete data. Either fill in or "
-                    "impute the values before the analysis, or set `data: missing: "
-                    "drop_rows` in settings.yml to analyse the participants who "
-                    "have all values (which can bias results if values are not "
-                    "missing at random).")
+                    f"The data has missing values in {len(by_policy['error'])} "
+                    f"variable(s):\n{table}\n"
+                    "Choose what to do with them, in settings.yml (`data: missing:`) for "
+                    "all variables, or per variable in the column 'missing' of the "
+                    "variables table:\n"
+                    "  category   keep them as a state of their own, 'Missing', which the "
+                    "network models like any other value\n"
+                    "  drop_rows  analyse only the participants with a value (can bias the "
+                    "results if values are not missing at random)\n"
+                    "Or fill them in (impute) before the analysis.")
+            if by_policy["drop_rows"]:
+                before = len(data)
+                data = data.dropna(subset=by_policy["drop_rows"])
+                names = ", ".join(design.label(c) for c in by_policy["drop_rows"][:8])
+                self._note(
+                    f"{before - len(data)} of {n_input} participants have a missing value "
+                    f"in {names}{' ...' if len(by_policy['drop_rows']) > 8 else ''} and were "
+                    f"removed (missing: drop_rows). {len(data)} remain.")
+            if by_policy["category"]:
+                self._missing_as_state = by_policy["category"]
+                worst = ", ".join(
+                    f"{design.label(c)} ({absent[c] / n_input:.0%})"
+                    for c in sorted(by_policy["category"], key=lambda c: -absent[c])[:10])
+                self._note(f"{len(by_policy['category'])} variable(s) have missing values, "
+                           f"kept as a '{MISSING}' state (missing: category): {worst}")
 
         constant = [c for c in data.columns if data[c].nunique(dropna=True) < 2]
         if constant:
@@ -320,7 +333,7 @@ class Analysis:
                     f"{v.label}: type is 'continuous' but the column is not numeric "
                     f"(it contains {data[v.column].iloc[0]!r}, for example).")
         data = self._whole_numbers_as_integers(data)
-        if self.project.settings.data.missing == "category":
+        if self._missing_as_state:
             self._raw = data
             data, self.fixed_states = self._with_missing_states(data)
         if len(data) < 50:
@@ -329,11 +342,11 @@ class Analysis:
         return data.reset_index(drop=True), n_input
 
     def _with_missing_states(self, data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, list[str]]]:
-        """Give every variable with missing values a `Missing` state."""
+        """Give the variables whose missing values are kept a `Missing` state."""
         base = self.project.settings.discretisation
         data, states = data.copy(), {}
         for v in self.design.variables:
-            if not data[v.column].isna().any():
+            if v.column not in self._missing_as_state or not data[v.column].isna().any():
                 continue
             bins = self._bin_overrides.get(v.column, v.bins)
             data[v.column], states[v.column] = with_missing_category(

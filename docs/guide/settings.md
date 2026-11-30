@@ -46,7 +46,7 @@ description: >
 
 data:
   file: data/my_cohort.csv
-  missing: drop_rows          # analyse complete cases only; default `error` stops instead
+  missing: category           # empty cells become a state 'Missing'; or drop_rows, or error
 
 bootstrap:
   resamples: 200              # 20 to try things out, 200 or more for the results you report
@@ -78,6 +78,7 @@ The other blocks are optional:
 | --- | --- | --- |
 | `discretisation` | Number and kind of groups for continuous variables | [Bins and sample size](../results/bins.md) |
 | `learning` | Score, search, maximum number of parents, random seed | [Reference](../reference/settings.md#learning) |
+| `data: missing` | Missing values as a state, dropped, or an error; also per variable | [Missing values](missing.md) |
 | `constraints` | Forbid or require single arcs | [Rules for arcs](rules.md) |
 | `networks` | Several networks, for example without a layer | [Several networks](networks.md) |
 | `analyses` | Profiles and a sweep | [Profiles and sweeps](profiles-sweeps.md) |

@@ -212,3 +212,11 @@ def test_times_on_a_layer_that_is_not_repeated_is_reported(write_tables):
                         "time\nT0")
     with pytest.raises(DesignError, match="is not repeated"):
         load_design(path)
+
+
+def test_the_missing_column_is_read_and_checked(write_tables):
+    design = load_design(write_tables(
+        "variable,layer,missing\nA,X,category\nB,X,Drop rows\nC,X,"))
+    assert [design.variable(c).missing for c in "ABC"] == ["category", "drop_rows", None]
+    with pytest.raises(DesignError, match="'categry'.*Did you mean 'category'"):
+        load_design(write_tables("variable,layer,missing\nA,X,categry\nB,X,"))

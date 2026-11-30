@@ -62,6 +62,8 @@ SURFACE = "#ffffff"
 # first.
 RDBU = ("#67001f", "#b2182b", "#d6604d", "#f4a582", "#fddbc7", "#f7f7f7",
         "#d1e5f0", "#92c5de", "#4393c3", "#2166ac", "#053061")
+MISSING_STATE = "Missing"          # the state that `data.missing: category` adds
+MISSING_GREY = "#b8bfc7"
 SERIES = ("#2166ac", "#b2182b", "#4393c3", "#d6604d",
           "#053061", "#67001f", "#92c5de", "#f4a582")
 
@@ -606,7 +608,10 @@ def plot_network(
             bar_colour = colour if _luminance(colour) < 0.85 else INK_3
             for k, (state, p) in enumerate(zip(node.states, node.probs, strict=False)):
                 yk = box.top + HEAD_H + 0.07 + (k + 0.5) * STATE_H - 0.02
+                # "Missing" is a state like the others, but not a value: grey and italic.
+                is_missing = state == MISSING_STATE
                 ax.text(x0 + 0.09, yk, _clip(state, 15), fontsize=6.3, color=INK_2,
+                        style="italic" if is_missing else "normal",
                         va="center", ha="left", alpha=alpha, zorder=5)
                 ax.add_patch(Rectangle((bar_x0, yk - 0.042), bar_x1 - bar_x0, 0.084,
                                        facecolor=GRID, edgecolor="none", alpha=alpha,
@@ -614,7 +619,8 @@ def plot_network(
                 if p is not None and np.isfinite(p):
                     ax.add_patch(Rectangle((bar_x0, yk - 0.042),
                                            (bar_x1 - bar_x0) * min(max(p, 0.0), 1.0), 0.084,
-                                           facecolor=bar_colour, edgecolor="none",
+                                           facecolor=MISSING_GREY if is_missing else bar_colour,
+                                           edgecolor="none",
                                            alpha=alpha, zorder=4.1))
                     ax.text(x0 + CARD_W - 0.08, yk, f"{p:.0%}" if p >= 0.01 or p == 0
                             else "<1%", fontsize=6.3, color=INK, va="center", ha="right",
