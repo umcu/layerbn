@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0 - 2026-11-27
+## 3.0.0 - 2026-11-30
 
 A redesign of how an analysis is described and run. Variables and layers are now
 free-form, the analysis is described in a table and a short settings file, and one

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.22028618"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22028618.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.17302710"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17302710.svg" alt="DOI"></a>
   <a href="https://umcu.github.io/layerbn/"><img src="https://img.shields.io/badge/docs-umcu.github.io%2Flayerbn-2166ac" alt="Documentation"></a>
   <a href="https://github.com/umcu/layerbn/actions/workflows/ci.yml"><img src="https://github.com/umcu/layerbn/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/python-3.11%E2%80%933.13-blue" alt="Python 3.11 to 3.13">
