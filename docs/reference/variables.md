@@ -33,7 +33,7 @@ and at least one time point must be defined.
 | `layer` | text, required | A layer from the `layers` sheet. |
 | `type` | `categorical` / `continuous` / empty | Empty: numeric columns with more than `categorical_max_levels` distinct values are binned, everything else is used as categories. `categorical`: never binned. `continuous`: always binned, even with few distinct values. |
 | `bins` | whole number, at least 2 | Number of bins for this variable. Default: `discretisation: bins`. |
-| `cutpoints` | numbers separated by `;` | Thresholds that define the bins. `24; 27` gives three bins: below 24, 24 up to below 27, and 27 or higher. A comma is read as a decimal mark. Cannot be combined with `bins` or with `type: categorical`. |
+| `cutpoints` | numbers separated by `;` | Thresholds that define the bins. `24; 27` gives three bins: below 24, 24 up to below 27, and 27 or higher. A comma is read as a decimal mark. A value equal to a cut-off is assigned to the higher bin. Cannot be combined with `bins` or with `type: categorical`. See [Clinical cut-off values](../guide/workbook.md#clinical-cut-off-values). |
 | `times` | time keys separated by `;` | Repeated layers only: the time points at which the variable was measured. Default: all. |
 | `target` | `yes` / `no` | A variable of main interest. See [targets](#targets). |
 | `missing` | `category` / `drop_rows` / `error` / empty | Handling of missing values for this variable. Empty: the setting `data: missing`. See [Missing values](../guide/missing.md). |

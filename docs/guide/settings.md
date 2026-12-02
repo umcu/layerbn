@@ -79,7 +79,7 @@ The other blocks are optional:
 
 | Block | Purpose | Page |
 | --- | --- | --- |
-| `discretisation` | Number and type of groups for continuous variables | [Bins and sample size](../results/bins.md) |
+| `discretisation` | Default number and type of groups for continuous variables. For clinical thresholds, use `cutpoints` per variable instead | [Clinical cut-off values](workbook.md#clinical-cut-off-values) |
 | `learning` | Score, search algorithm, maximum number of parents, random seed | [Reference](../reference/settings.md#learning) |
 | `data: missing` | Handling of missing values, globally or per variable | [Missing values](missing.md) |
 | `constraints` | Forbidden or required arcs | [Rules for arcs](rules.md) |

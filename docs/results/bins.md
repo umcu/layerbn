@@ -9,6 +9,7 @@ bins, and **all results depend on the bins**. Review the bins figure and table f
 | --- | --- |
 | A bin contains few participants | Its probabilities are imprecise, and arcs to the variable are less likely to be learned. |
 | A variable has few, wide bins | Associations within a bin cannot be detected. Use more bins or set `cutpoints`; this reduces the number of participants per bin. |
+| Quantile bins have no clinical meaning | Set `cutpoints` to established thresholds, for example `-1.5` for a z-score. See [Clinical cut-off values](../guide/workbook.md#clinical-cut-off-values). |
 | Two cohorts are compared | Quantile bins differ between samples. Set `cutpoints` so that both cohorts use the same bin edges. |
 | A bin is reported | The bin labels are rounded. The exact edges are in the `Exact edges` column of the bins table. |
 

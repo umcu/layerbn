@@ -39,12 +39,32 @@ with step 2.
 
 ## 2. Install layerbn
 
-```bash
-python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
-```
+=== "macOS"
+
+    ```bash
+    python3 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
+    ```
+
+=== "Windows"
+
+    ```powershell
+    python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
+    ```
 
 This installs layerbn and its dependencies, which takes one to two minutes. Git and a
 GitHub account are not required.
+
+!!! warning "Use `python3 -m pip`, not `pip`"
+
+    A computer can have more than one Python installation. On macOS, `pip` often belongs to
+    the Python 3.9 that comes with Apple's developer tools, while `python3` starts a newer
+    version. `python3 -m pip` always installs into the Python that `python3` starts, which is
+    the version you checked in step 1.
+
+??? failure "`ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'`"
+
+    pip belongs to an older Python installation than the one you checked in step 1. Install
+    with `python3 -m pip` instead of `pip` (on Windows, `python -m pip`), as shown above.
 
 ## 3. Verify the installation
 
@@ -56,9 +76,33 @@ The output lists the commands `init`, `check`, `run` and `migrate`.
 
 ??? failure "`layerbn: command not found` or `not recognized`"
 
-    layerbn is installed, but the folder where pip places commands is not on your PATH.
-    Use `python -m layerbn` instead of `layerbn` (on macOS, `python3 -m layerbn`). This works
-    for every command in this documentation.
+    layerbn is installed, but the folder where pip places commands is not on your PATH. The
+    installation output then contains a warning such as:
+
+    ```text
+    WARNING: The script layerbn is installed in '/Users/name/Library/Python/3.13/bin'
+    which is not on PATH.
+    ```
+
+    This is common on computers managed by a hospital or university, where pip installs
+    packages in your user folder.
+
+    You can use `python3 -m layerbn` instead of `layerbn` (on Windows, `python -m layerbn`).
+    This works for every command in this documentation.
+
+    To use the `layerbn` command itself on macOS, add the folder from the warning to your
+    PATH. Replace `3.13` with your Python version:
+
+    ```bash
+    echo 'export PATH="$HOME/Library/Python/3.13/bin:$PATH"' >> ~/.zshrc
+    source ~/.zshrc
+    layerbn --help
+    ```
+
+    On Windows, the warning shows a folder such as
+    `C:\Users\name\AppData\Roaming\Python\Python313\Scripts`. Add it to the user variable
+    `Path` under *Settings → System → About → Advanced system settings → Environment
+    Variables*, and open a new terminal.
 
 ??? failure "`error: externally-managed-environment`"
 
@@ -89,10 +133,15 @@ The output lists the commands `init`, `check`, `run` and `migrate`.
     The prompt now starts with `(layerbn-env)`. Run the `activate` command again in each new
     terminal before you use layerbn.
 
+    Create the virtual environment in your home folder, as above, and not in a folder that
+    is synchronised by OneDrive, Dropbox or iCloud. A virtual environment contains thousands
+    of small files, which slows down synchronisation and can damage the environment.
+
 ??? failure "Errors about permissions, a proxy or SSL certificates"
 
     Installation can be restricted on computers managed by a hospital or university. Add
-    `--user` to the install command. If the error persists, ask your IT department for
+    `--user` to the install command. The `layerbn` command may then not be found; see
+    `layerbn: command not found` above. If the error persists, ask your IT department for
     permission to install Python packages from PyPI and GitHub, or use a virtual environment
     as described above.
 
