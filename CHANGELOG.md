@@ -9,6 +9,9 @@
   packages for Python 3.15, so pip tried to build scikit-learn from source. layerbn now
   declares support for Python 3.11 to 3.14, so pip reports the supported versions instead.
   The tests now also run on Python 3.14.
+* `layerbn` without a command showed the error "the following arguments are required:
+  command". It now shows the help, with the available commands and a link to the
+  documentation.
 * The installation instructions explain the use of `python3 -m pip` instead of `pip`, and
   what to do when the `layerbn` command is not on PATH.
 

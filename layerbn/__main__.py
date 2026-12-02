@@ -180,10 +180,11 @@ def _migrate(spec: Path, out: Path | None) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="layerbn",
-        description="Layered Bayesian networks for cohort studies.")
+        description="Layered Bayesian networks for cohort studies.",
+        epilog="Start with: layerbn init my-study. Documentation: " + DOCS_URL)
     parser.add_argument("--traceback", action="store_true",
                         help="show the full Python error, for bug reports")
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command", metavar="command")
 
     init = commands.add_parser("init", help="create a project folder")
     init.add_argument("folder", type=Path)
@@ -220,7 +221,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:             # `layerbn` on its own: show what it can do
+        parser.print_help()
+        return 0
 
     from layerbn.analysis import DataError
     from layerbn.design import DesignError
