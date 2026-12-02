@@ -30,6 +30,12 @@ For more information, see [Terminal basics](terminal.md).
 layerbn init my-study
 ```
 
+!!! note "If `layerbn` is not found"
+
+    Use `python3 -m layerbn init my-study` (Windows: `python -m layerbn init my-study`; with
+    Python 3.14 next to a newer version: `python3.14 -m layerbn init my-study`). Use the same
+    form for the other commands on this page. See [Install](install.md#3-verify-the-installation).
+
 The output is:
 
 ```text

@@ -310,6 +310,13 @@ the font.
 
 ## Installation and run time
 
+### `Failed to build scikit-learn`, or `requires a different Python: 3.15`
+
+layerbn supports Python 3.11 to 3.14. On Python 3.15, pip cannot find a ready-made package of
+the scikit-learn version that layerbn requires and tries to build it from source, which
+fails. Install Python 3.14 next to your current version and install layerbn with it. See
+[Install](../start/install.md#2-install-layerbn).
+
 ### `ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'`
 
 The `pip` command belongs to an older Python installation, often the Python 3.9 included with
@@ -328,6 +335,18 @@ to your PATH as described in [Install](../start/install.md#3-verify-the-installa
 This Python installation does not allow packages to be installed directly. This is common
 with Homebrew Python on macOS and on Linux. Install layerbn in a virtual environment, as
 described in [Install](../start/install.md#3-verify-the-installation).
+
+### `layerbn: error: the following arguments are required: command`
+
+layerbn was started without a command, for example because the line was cut off or `--help`
+was changed when it was copied from an e-mail or document. Type the command by hand, for
+example `layerbn --help`. From version 3.0.1, layerbn shows the help in this case.
+
+### `can't open file '.../layerbn': [Errno 2] No such file or directory`
+
+The `-m` is missing from the command. `python3 layerbn` looks for a file named `layerbn` in the
+working folder. Use `python3 -m layerbn`, for example `python3 -m layerbn init my-study`
+(with Python 3.14: `python3.14 -m layerbn init my-study`).
 
 ### `python: command not found`, or the Microsoft Store opens
 

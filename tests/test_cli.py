@@ -16,6 +16,16 @@ def fresh(tmp_path):
     return folder
 
 
+# -- no command -----------------------------------------------------------------------
+
+def test_without_a_command_the_help_is_shown(capsys):
+    assert main([]) == 0
+    out = capsys.readouterr().out
+    for command in ("init", "check", "run", "migrate"):
+        assert command in out
+    assert "layerbn init my-study" in out
+
+
 # -- init ---------------------------------------------------------------------------
 
 def test_init_writes_a_working_example(fresh):

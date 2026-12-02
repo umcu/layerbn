@@ -9,7 +9,7 @@
   <a href="https://doi.org/10.5281/zenodo.17302710"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17302710.svg" alt="DOI"></a>
   <a href="https://umcu.github.io/layerbn/"><img src="https://img.shields.io/badge/docs-umcu.github.io%2Flayerbn-2166ac" alt="Documentation"></a>
   <a href="https://github.com/umcu/layerbn/actions/workflows/ci.yml"><img src="https://github.com/umcu/layerbn/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
-  <img src="https://img.shields.io/badge/python-3.11%E2%80%933.13-blue" alt="Python 3.11 to 3.13">
+  <img src="https://img.shields.io/badge/python-3.11%E2%80%933.14-blue" alt="Python 3.11 to 3.14">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
 </p>
 
@@ -36,8 +36,8 @@ proportion of bootstrap resamples in which the arc was learned.</sub>
 
 ## Requirements
 
-- **Python 3.11 or later** on Windows, macOS or Linux. Step 1 below shows how to check the
-  version.
+- **Python 3.11, 3.12, 3.13 or 3.14** on Windows, macOS or Linux. Python 3.15 is not yet
+  supported. Step 1 below shows how to check the version.
 - The data in **one table**, with one row per participant, one column per variable and a
   header row, as a CSV, Excel, SPSS or Stata file. See [Preparing the data](#preparing-the-data).
 - An **order of the variables**, based on which variables can influence which. layerbn does
@@ -54,8 +54,9 @@ files. Running the example takes about 15 minutes.
 | --- | --- |
 | Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type **Terminal** and press Enter. Enter `python3 --version`. | Press the Windows key, type **PowerShell** and press Enter. Enter `python --version`. |
 
-The output must be `Python 3.11` or later. Otherwise, install Python from
-[python.org/downloads](https://www.python.org/downloads/). On Windows, select
+The output must be `Python 3.11` to `Python 3.14`. Otherwise, install Python 3.14 from
+[python.org/downloads](https://www.python.org/downloads/) (under *Looking for a specific
+release?*). On Windows, select
 **Add python.exe to PATH** on the first screen of the installer. Close the terminal and open
 a new one.
 
@@ -200,16 +201,32 @@ Apple's developer tools. Install with `python3 -m pip install ...` instead of `p
 </details>
 
 <details>
+<summary><code>Failed to build scikit-learn</code>, or <code>requires a different Python: 3.15</code></summary>
+
+layerbn does not yet support Python 3.15. Install Python 3.14 from
+[python.org](https://www.python.org/downloads/) next to your current version, and install
+layerbn with that version:
+
+```bash
+python3.14 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"   # macOS
+py -3.14 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"     # Windows
+```
+
+Then use `python3.14 -m layerbn` (Windows: `py -3.14 -m layerbn`) if the `layerbn` command is
+not found.
+</details>
+
+<details>
 <summary><code>layerbn: command not found</code> (or "not recognized")</summary>
 
 layerbn is installed, but the folder where pip installs commands is not on your PATH. The
 installation output then warns that the script is installed in a folder that is not on PATH,
-for example `~/Library/Python/3.13/bin`. Use `python3 -m layerbn` instead of `layerbn` (on
-Windows, `python -m layerbn`), or add the folder to your PATH on macOS (replace `3.13` with
+for example `~/Library/Python/3.14/bin`. Use `python3 -m layerbn` instead of `layerbn` (on
+Windows, `python -m layerbn`), or add the folder to your PATH on macOS (replace `3.14` with
 your Python version):
 
 ```bash
-echo 'export PATH="$HOME/Library/Python/3.13/bin:$PATH"' >> ~/.zshrc
+echo 'export PATH="$HOME/Library/Python/3.14/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 </details>
@@ -225,6 +242,12 @@ python3 -m venv ~/layerbn-env
 source ~/layerbn-env/bin/activate          # Windows: $HOME\layerbn-env\Scripts\Activate.ps1
 python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
 ```
+</details>
+
+<details>
+<summary><code>can't open file '.../layerbn': [Errno 2] No such file or directory</code></summary>
+
+The `-m` is missing. Use `python3 -m layerbn init my-study`, not `python3 layerbn init my-study`.
 </details>
 
 <details>
