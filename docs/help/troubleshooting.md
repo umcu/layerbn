@@ -310,6 +310,13 @@ the font.
 
 ## Installation and run time
 
+### `Failed to build scikit-learn`, or `requires a different Python: 3.15`
+
+layerbn supports Python 3.11 to 3.14. On Python 3.15, pip cannot find a ready-made package of
+the scikit-learn version that layerbn requires and tries to build it from source, which
+fails. Install Python 3.14 next to your current version and install layerbn with it. See
+[Install](../start/install.md#2-install-layerbn).
+
 ### `ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'`
 
 The `pip` command belongs to an older Python installation, often the Python 3.9 included with

@@ -18,12 +18,15 @@ Open a terminal (see [Terminal basics](terminal.md)) and enter:
     python --version
     ```
 
-layerbn requires Python 3.11 or later. If the output is `Python 3.11.x` or higher, continue
-with step 2.
+layerbn requires Python 3.11, 3.12, 3.13 or 3.14. Python 3.15 is not yet supported. If the
+output is `Python 3.11.x` to `Python 3.14.x`, continue with step 2.
 
-??? failure "Python is not found or the version is older than 3.11"
+??? failure "Python is not found, or the version is older than 3.11 or newer than 3.14"
 
-    Download and install Python from [python.org/downloads](https://www.python.org/downloads/).
+    Download and install Python 3.14 from
+    [python.org/downloads](https://www.python.org/downloads/). The download button on that
+    page can offer a newer version; select Python 3.14 under *Looking for a specific
+    release?*. You can install several versions of Python next to each other.
 
     - **Windows**: on the first screen of the installer, select **Add python.exe to PATH**.
       Otherwise the terminal cannot find Python.
@@ -60,6 +63,29 @@ GitHub account are not required.
     the Python 3.9 that comes with Apple's developer tools, while `python3` starts a newer
     version. `python3 -m pip` always installs into the Python that `python3` starts, which is
     the version you checked in step 1.
+
+??? failure "`Failed to build scikit-learn`, or `requires a different Python: 3.15`"
+
+    layerbn does not yet support Python 3.15. Install Python 3.14 next to your current
+    version, as described in step 1, and install layerbn with that version:
+
+    === "macOS"
+
+        ```bash
+        python3.14 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
+        ```
+
+        Use `python3.14` instead of `python3` in the other commands, for example
+        `python3.14 -m layerbn --help`.
+
+    === "Windows"
+
+        ```powershell
+        py -3.14 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
+        ```
+
+        Use `py -3.14` instead of `python` in the other commands, for example
+        `py -3.14 -m layerbn --help`.
 
 ??? failure "`ERROR: Package 'layerbn' requires a different Python: 3.9.6 not in '>=3.11'`"
 

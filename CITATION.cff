@@ -9,8 +9,8 @@ authors:
     affiliation: "UMC Utrecht, Vascular Cognitive Impairment research group"
 repository-code: "https://github.com/umcu/layerbn"
 license: MIT
-version: 3.0.0
-date-released: "2026-11-30"
+version: 3.0.1
+date-released: "2026-12-02"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.17302710

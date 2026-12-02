@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.0.1 - 2026-12-02
+
+### Fixed
+
+* **Installation on Python 3.15 failed** with "Failed to build scikit-learn". layerbn limits
+  scikit-learn to versions below 1.9 to keep the bin edges stable, and these versions have no
+  packages for Python 3.15, so pip tried to build scikit-learn from source. layerbn now
+  declares support for Python 3.11 to 3.14, so pip reports the supported versions instead.
+  The tests now also run on Python 3.14.
+* The installation instructions explain the use of `python3 -m pip` instead of `pip`, and
+  what to do when the `layerbn` command is not on PATH.
+
+### Documentation
+
+* A section on clinical cut-off values, such as z-score thresholds, instead of quantile bins.
+
 ## 3.0.0 - 2026-11-30
 
 A redesign of how an analysis is described and run. Variables and layers are now

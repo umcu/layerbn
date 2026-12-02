@@ -7,7 +7,10 @@ name = "layerbn"
 dynamic = ["version"]
 description = "Layered Bayesian networks for cohort studies: ordered layers, arc stability by bootstrap, and a report from two input files"
 readme = "README.md"
-requires-python = ">=3.11"
+# Below 3.15: scikit-learn is limited to <1.9 (see below), and versions
+# before 1.9 have no wheels for Python 3.15, so pip would try to build
+# scikit-learn from source and fail. Lift together with that bound.
+requires-python = ">=3.11,<3.15"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Malin Overmars, PhD" }]
@@ -27,6 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Typing :: Typed",

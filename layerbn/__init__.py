@@ -27,4 +27,4 @@ censoring rules and imputing missing values are decisions about a specific
 cohort and are done before this package is used.
 """
 
-__version__ = "3.0.0"
+__version__ = "3.0.1"
