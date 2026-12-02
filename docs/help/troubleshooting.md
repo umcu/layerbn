@@ -336,6 +336,12 @@ This Python installation does not allow packages to be installed directly. This 
 with Homebrew Python on macOS and on Linux. Install layerbn in a virtual environment, as
 described in [Install](../start/install.md#3-verify-the-installation).
 
+### `layerbn: error: the following arguments are required: command`
+
+layerbn was started without a command, for example because the line was cut off or `--help`
+was changed when it was copied from an e-mail or document. Type the command by hand, for
+example `layerbn --help`. From version 3.0.1, layerbn shows the help in this case.
+
 ### `can't open file '.../layerbn': [Errno 2] No such file or directory`
 
 The `-m` is missing from the command. `python3 layerbn` looks for a file named `layerbn` in the

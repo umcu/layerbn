@@ -75,7 +75,8 @@ GitHub account are not required.
         python3.14 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
         ```
 
-        Use `python3.14` instead of `python3` in the other commands, for example
+        After installing Python 3.14, `python3` may still start Python 3.15. Use
+        `python3.14` instead of `python3` in all other commands, for example
         `python3.14 -m layerbn --help`.
 
     === "Windows"
@@ -100,13 +101,30 @@ layerbn --help
 
 The output lists the commands `init`, `check`, `run` and `migrate`.
 
+If `layerbn` is not found, use the same command through Python. This always works:
+
+=== "macOS"
+
+    ```bash
+    python3 -m layerbn --help
+    ```
+
+=== "Windows"
+
+    ```powershell
+    python -m layerbn --help
+    ```
+
+In that case, write `python3 -m layerbn` (Windows: `python -m layerbn`) wherever this
+documentation writes `layerbn`, for example `python3 -m layerbn init my-study`. Include `-m`.
+
 ??? failure "`layerbn: command not found` or `not recognized`"
 
     layerbn is installed, but the folder where pip places commands is not on your PATH. The
     installation output then contains a warning such as:
 
     ```text
-    WARNING: The script layerbn is installed in '/Users/name/Library/Python/3.13/bin'
+    WARNING: The script layerbn is installed in '/Users/name/Library/Python/3.14/bin'
     which is not on PATH.
     ```
 
@@ -119,18 +137,33 @@ The output lists the commands `init`, `check`, `run` and `migrate`.
     named `layerbn` in the working folder.
 
     To use the `layerbn` command itself on macOS, add the folder from the warning to your
-    PATH. Replace `3.13` with your Python version:
+    PATH. Replace `3.14` with your Python version (the first two numbers of
+    `python3 --version`):
 
     ```bash
-    echo 'export PATH="$HOME/Library/Python/3.13/bin:$PATH"' >> ~/.zshrc
+    echo 'export PATH="$HOME/Library/Python/3.14/bin:$PATH"' >> ~/.zshrc
     source ~/.zshrc
     layerbn --help
     ```
 
     On Windows, the warning shows a folder such as
-    `C:\Users\name\AppData\Roaming\Python\Python313\Scripts`. Add it to the user variable
+    `C:\Users\name\AppData\Roaming\Python\Python314\Scripts`. Add it to the user variable
     `Path` under *Settings → System → About → Advanced system settings → Environment
     Variables*, and open a new terminal.
+
+??? failure "`can't open file '.../layerbn': [Errno 2] No such file or directory`"
+
+    The `-m` is missing. `python3 layerbn` looks for a file named `layerbn` in the working
+    folder. Use `python3 -m layerbn` (with Python 3.14: `python3.14 -m layerbn`). If an empty
+    folder named `layerbn` was created, you can delete it.
+
+??? failure "`layerbn: error: the following arguments are required: command`"
+
+    layerbn was started without a command. Check that the command was typed completely, for
+    example `layerbn --help` or `layerbn init my-study`, with two hyphens before `help`. Text
+    copied from an e-mail, chat or Word document can be cut off or contain changed
+    characters; type the command by hand. From version 3.0.1, layerbn shows the help in this
+    case.
 
 ??? failure "`error: externally-managed-environment`"
 
@@ -172,6 +205,22 @@ The output lists the commands `init`, `check`, `run` and `migrate`.
     `layerbn: command not found` above. If the error persists, ask your IT department for
     permission to install Python packages from PyPI and GitHub, or use a virtual environment
     as described above.
+
+## Overview of installation problems
+
+| Message or symptom | Cause | Solution |
+| --- | --- | --- |
+| `Failed to build scikit-learn`, or `requires a different Python: 3.15` | Python 3.15 is not yet supported | Install Python 3.14 and use `python3.14 -m pip` and `python3.14 -m layerbn` |
+| `requires a different Python: 3.9.6 not in '>=3.11'` | `pip` belongs to an older Python installation | Use `python3 -m pip` instead of `pip` |
+| `layerbn: command not found` or `not recognized` | The command folder is not on PATH | Use `python3 -m layerbn`, or add the folder to PATH |
+| `can't open file '.../layerbn'` | `-m` is missing | Use `python3 -m layerbn` |
+| `the following arguments are required: command` | No command was given | Type the full command, for example `layerbn --help` |
+| `error: externally-managed-environment` | Packages cannot be installed in this Python | Use a virtual environment |
+| Errors about permissions, a proxy or SSL | Restrictions on a managed computer | Add `--user`, or contact your IT department |
+
+Each problem is described in the steps above. If your problem is not listed, see
+[Error messages](../help/troubleshooting.md) or
+[report it on GitHub](https://github.com/umcu/layerbn/issues).
 
 ## Optional packages
 

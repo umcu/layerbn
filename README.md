@@ -224,12 +224,12 @@ not found.
 
 layerbn is installed, but the folder where pip installs commands is not on your PATH. The
 installation output then warns that the script is installed in a folder that is not on PATH,
-for example `~/Library/Python/3.13/bin`. Use `python3 -m layerbn` instead of `layerbn` (on
-Windows, `python -m layerbn`), or add the folder to your PATH on macOS (replace `3.13` with
+for example `~/Library/Python/3.14/bin`. Use `python3 -m layerbn` instead of `layerbn` (on
+Windows, `python -m layerbn`), or add the folder to your PATH on macOS (replace `3.14` with
 your Python version):
 
 ```bash
-echo 'export PATH="$HOME/Library/Python/3.13/bin:$PATH"' >> ~/.zshrc
+echo 'export PATH="$HOME/Library/Python/3.14/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 </details>
@@ -245,6 +245,12 @@ python3 -m venv ~/layerbn-env
 source ~/layerbn-env/bin/activate          # Windows: $HOME\layerbn-env\Scripts\Activate.ps1
 python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"
 ```
+</details>
+
+<details>
+<summary><code>can't open file '.../layerbn': [Errno 2] No such file or directory</code></summary>
+
+The `-m` is missing. Use `python3 -m layerbn init my-study`, not `python3 layerbn init my-study`.
 </details>
 
 <details>
