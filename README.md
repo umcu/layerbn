@@ -68,9 +68,6 @@ a new one.
 | --- | --- |
 | `python3 -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"` | `python -m pip install "https://github.com/umcu/layerbn/archive/refs/heads/main.zip"` |
 
-Use `python3 -m pip`, not `pip`. On macOS, `pip` often belongs to an older Python version
-than `python3`.
-
 To verify the installation, enter:
 
 ```bash
