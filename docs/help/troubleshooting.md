@@ -336,6 +336,12 @@ This Python installation does not allow packages to be installed directly. This 
 with Homebrew Python on macOS and on Linux. Install layerbn in a virtual environment, as
 described in [Install](../start/install.md#3-verify-the-installation).
 
+### `can't open file '.../layerbn': [Errno 2] No such file or directory`
+
+The `-m` is missing from the command. `python3 layerbn` looks for a file named `layerbn` in the
+working folder. Use `python3 -m layerbn`, for example `python3 -m layerbn init my-study`
+(with Python 3.14: `python3.14 -m layerbn init my-study`).
+
 ### `python: command not found`, or the Microsoft Store opens
 
 Python is not installed or is not on your PATH. Install Python from

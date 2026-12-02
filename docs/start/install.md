@@ -114,7 +114,9 @@ The output lists the commands `init`, `check`, `run` and `migrate`.
     packages in your user folder.
 
     You can use `python3 -m layerbn` instead of `layerbn` (on Windows, `python -m layerbn`).
-    This works for every command in this documentation.
+    This works for every command in this documentation, for example
+    `python3 -m layerbn init my-study`. Do not omit `-m`: without it, Python looks for a file
+    named `layerbn` in the working folder.
 
     To use the `layerbn` command itself on macOS, add the folder from the warning to your
     PATH. Replace `3.13` with your Python version:
