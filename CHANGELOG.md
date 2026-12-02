@@ -12,6 +12,10 @@
 * `layerbn` without a command showed the error "the following arguments are required:
   command". It now shows the help, with the available commands and a link to the
   documentation.
+* **A categorical variable with decimal values**, such as a score of 0, 0.5, 1, …, 10, stopped
+  the run with pyAgrum 2.3: "The values passed in possibleValues … do not match database
+  values". Such values are now used as categories named `0`, `0.5`, `1`, in numeric order. A
+  value in the settings can be written as `2` or `2.0`.
 * The installation instructions explain the use of `python3 -m pip` instead of `pip`, and
   what to do when the `layerbn` command is not on PATH.
 

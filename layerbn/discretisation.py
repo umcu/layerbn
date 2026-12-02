@@ -81,12 +81,20 @@ def _keep_as_categories(processor: Any, column: str, values: list[Any], *,
     values first, then a string in its own shorthand (`{a|b|c}`). Try the list
     and fall back to the shorthand, so both work.
     """
-    values = list(values) if ordered else sorted(values, key=lambda v: (str(type(v)), v))
+    values = list(values) if ordered else sorted(values, key=_category_order)
     try:
         processor.setDiscretizationParameters(column, "NoDiscretization", values)
     except ValueError:
         processor.setDiscretizationParameters(
             column, "NoDiscretization", "{" + "|".join(str(v) for v in values) + "}")
+
+
+def _category_order(value: Any) -> tuple:
+    """Numbers first, in numeric order (also when stored as text), then text."""
+    try:
+        return (0, float(str(value)), "")
+    except ValueError:
+        return (1, 0.0, str(value))
 
 
 # ---------------------------------------------------------------------------
@@ -230,6 +238,13 @@ def state_for_value(labels: Sequence[str], value: Any) -> str | None:
         numeric = float(str(value).replace(",", "."))
     except (TypeError, ValueError):
         return None
+    # Numeric categories: `2.0` in the settings matches the category `2`.
+    for label in labels:
+        try:
+            if float(str(label)) == numeric:
+                return label
+        except ValueError:
+            continue
 
     bins: list[tuple[float, float, str]] = []
     for lab in (lab for lab in labels if lab != MISSING):

@@ -255,6 +255,24 @@ def test_cutpoints_bins_and_types_from_the_design_table(make_project, write_tabl
     assert bins.loc["EXPOSURE_A", "States"] == 2
 
 
+def test_categories_with_half_points_are_named_like_the_numbers(
+        make_project, write_tables, demo_df):
+    # A score of 0, 0.5, ..., 10 marked categorical. pyAgrum 2.3 refused such a
+    # column ("possibleValues ... do not match database values").
+    frame = demo_df.assign(SCORE=(np.arange(len(demo_df)) % 21) / 2)
+    write_tables("variable,layer,type\nSCORE,X,categorical\nAGE,X,\nOUTCOME,Y,")
+    p = make_project("data: {variables_file: variables.csv}")
+    study = Analysis(p, frame, verbose=False)
+    bins = study.bins().set_index("Variable")
+    assert bins.loc["SCORE", "States"] == 21
+    assert bins.loc["SCORE", "Bins or categories"].startswith("0 | 0.5 | 1 | 1.5 | 2 |")
+    assert bins.loc["SCORE", "Bins or categories"].endswith("| 9.5 | 10")
+
+    from layerbn.discretisation import state_for_value
+    labels = list(study.template(p.networks[0].name).variable("SCORE").labels())
+    assert [state_for_value(labels, v) for v in (2, 2.0, "2.0", 1.5)] == ["2", "2", "2", "1.5"]
+
+
 def test_a_continuous_variable_with_few_values_can_be_forced_to_bins(
         make_project, write_tables, demo_df):
     frame = demo_df.assign(SCORE=np.arange(len(demo_df)) % 6)

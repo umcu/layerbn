@@ -148,6 +148,14 @@ def _csv_format(path: Path) -> dict[str, Any]:
     return {"sep": sep}
 
 
+def _number_as_text(value: Any) -> Any:
+    """`1.0` as `1`, `0.5` as `0.5`; a missing value stays missing."""
+    if pd.isna(value):
+        return np.nan
+    value = float(value)
+    return str(int(value)) if value == round(value) else repr(value)
+
+
 # ---------------------------------------------------------------------------
 # the analysis
 # ---------------------------------------------------------------------------
@@ -373,8 +381,16 @@ class Analysis:
             binned_by_choice = v.kind == "continuous" or v.bins is not None or v.cutpoints
             as_categories = v.kind == "categorical" or (
                 v.kind is None and not binned_by_choice and column.nunique() <= limit)
-            if as_categories and (column == column.round()).all():
+            if not as_categories:
+                continue
+            observed = column.dropna()
+            if not column.isna().any() and (observed == observed.round()).all():
                 data[v.column] = column.astype("int64")
+            else:
+                # Categories such as 0, 0.5, 1: store them as text (`1`, not `1.0`).
+                # pyAgrum 2.3 writes the category list and the data values
+                # differently for decimal numbers, and then refuses the column.
+                data[v.column] = column.map(_number_as_text).astype(object)
         return data
 
     # -- naming ----------------------------------------------------------------
